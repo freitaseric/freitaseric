@@ -1029,7 +1029,7 @@ a {
   margin-top: 28px;
 }
 
-/* Trilha, Claude & DiscordKit Interactive Previews (3D Tilt + Spotlight) */
+/* Trilha, Claude & DiscordKit Interactive Previews (VanillaTilt 3D + Spotlight) */
 .trilha-board,
 .claude-popover,
 .discordkit-preview {
@@ -1041,12 +1041,16 @@ a {
   border: 1px solid var(--border-dark);
   border-radius: 22px;
   padding: clamp(20px, 3vw, 28px);
-  transform: perspective(1100px) rotateX(var(--tilt-x, 0deg))
-    rotateY(var(--tilt-y, 0deg));
+  transform-style: preserve-3d;
   transition:
-    transform 220ms var(--ease-out),
     border-color 240ms var(--ease-out),
     box-shadow 260ms var(--ease-out);
+}
+
+.js-tilt-glare {
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
 }
 
 .trilha-board:hover,
@@ -1365,6 +1369,8 @@ a {
 }
 
 .secondary-project-card {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -2336,8 +2342,9 @@ a {
     transform: none !important;
   }
 
-  .arch-wires {
-    display: none;
+  .arch-wires,
+  .js-tilt-glare {
+    display: none !important;
   }
 }
 
@@ -3652,6 +3659,7 @@ button.contact-link {
   .scroll-progress,
   .skip-link,
   .toast,
+  .js-tilt-glare,
   dialog {
     display: none !important;
   }

@@ -1334,6 +1334,19 @@
 			card.appendChild(actions);
 			container.appendChild(card);
 		}
+		initVanillaTilt(container.querySelectorAll(".secondary-project-card"), {
+			max: 6,
+			speed: 400,
+			perspective: 1000,
+			glare: true,
+			"max-glare": 0.14,
+			scale: 1.01,
+			gyroscope: true,
+			gyroscopeMinAngleX: -35,
+			gyroscopeMaxAngleX: 35,
+			gyroscopeMinAngleY: -35,
+			gyroscopeMaxAngleY: 35,
+		});
 	}
 
 	function pickLang(value) {
@@ -2274,13 +2287,12 @@
 			syncProgress();
 		}
 
-		// Radial cursor spotlight across dark interactive cards
+		// Radial cursor spotlight across dark interactive cards (3D tilt handled by VanillaTilt)
 		var spotSurfaces = document.querySelectorAll(
 			".arch-stage, .trilha-board, .claude-popover, .discordkit-preview",
 		);
 		for (var i = 0; i < spotSurfaces.length; i += 1) {
 			((surface) => {
-				var canTilt = !surface.classList.contains("arch-stage");
 				surface.addEventListener(
 					"pointermove",
 					(event) => {
@@ -2296,29 +2308,12 @@
 						surface.style.setProperty("--spot-x", x.toFixed(1) + "px");
 						surface.style.setProperty("--spot-y", y.toFixed(1) + "px");
 						surface.style.setProperty("--spot-opacity", "1");
-
-						if (canTilt) {
-							var nx = x / rect.width - 0.5;
-							var ny = y / rect.height - 0.5;
-							surface.style.setProperty(
-								"--tilt-x",
-								(-ny * 5.2).toFixed(2) + "deg",
-							);
-							surface.style.setProperty(
-								"--tilt-y",
-								(nx * 5.2).toFixed(2) + "deg",
-							);
-						}
 					},
 					{ passive: true },
 				);
 
 				surface.addEventListener("pointerleave", () => {
 					surface.style.setProperty("--spot-opacity", "0");
-					if (canTilt) {
-						surface.style.setProperty("--tilt-x", "0deg");
-						surface.style.setProperty("--tilt-y", "0deg");
-					}
 				});
 			})(spotSurfaces[i]);
 		}
@@ -3370,6 +3365,63 @@
 		attachSheetSwipe("cmd-palette", "cmd-sheet-handle", false);
 	}
 
+	function initVanillaTilt(elements, options) {
+		if (
+			typeof window.VanillaTilt === "undefined" ||
+			reducedMotionQuery.matches ||
+			!elements
+		) {
+			return;
+		}
+		var list =
+			typeof elements.length === "number" ? elements : [elements];
+		for (var i = 0; i < list.length; i += 1) {
+			var el = list[i];
+			if (!el) {
+				continue;
+			}
+			if (el.vanillaTilt && typeof el.vanillaTilt.destroy === "function") {
+				el.vanillaTilt.destroy();
+			}
+			window.VanillaTilt.init(el, options);
+		}
+	}
+
+	function setupPortfolioTilt() {
+		if (
+			typeof window.VanillaTilt === "undefined" ||
+			reducedMotionQuery.matches
+		) {
+			return;
+		}
+		initVanillaTilt(
+			document.querySelectorAll(
+				".trilha-board, .claude-popover, .discordkit-preview",
+			),
+			{
+				max: 7,
+				speed: 420,
+				perspective: 1100,
+				glare: true,
+				"max-glare": 0.16,
+				scale: 1.01,
+				gyroscope: true,
+				gyroscopeMinAngleX: -35,
+				gyroscopeMaxAngleX: 35,
+				gyroscopeMinAngleY: -35,
+				gyroscopeMaxAngleY: 35,
+			},
+		);
+		initVanillaTilt(document.querySelector(".arch-stage"), {
+			max: 3,
+			speed: 500,
+			perspective: 1400,
+			glare: true,
+			"max-glare": 0.09,
+			gyroscope: false,
+		});
+	}
+
 	function init() {
 		initLanguageSwitcher();
 		initHeaderAndMenu();
@@ -3385,6 +3437,7 @@
 		initCopyEmail();
 		initScrollReveal();
 		initInteractiveMotion();
+		setupPortfolioTilt();
 		initHeroCanvas();
 		initMobileDock();
 		initMobileArchPipeline();
