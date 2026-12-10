@@ -1,0 +1,19 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 64 64"
+  width="64"
+  height="64"
+>
+  <rect width="64" height="64" rx="16" fill="#0C142B" />
+  <text
+    x="30"
+    y="43"
+    text-anchor="middle"
+    font-family="'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif"
+    font-size="30"
+    font-weight="800"
+    letter-spacing="-2"
+    fill="#F5F6FA"
+  >EF</text>
+  <circle cx="50" cy="42" r="4.2" fill="#FF4D2A" />
+</svg>

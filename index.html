@@ -1,0 +1,1695 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eric Freitas Sampaio · Desenvolvedor Full Stack</title>
+    <meta
+      name="description"
+      content="Portfólio profissional de Eric Freitas Sampaio, desenvolvedor fullstack versátil com experiência em Web, Mobile e Desktop."
+    />
+    <meta name="theme-color" content="#F5F6FA" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Eric Freitas Sampaio · Desenvolvedor Full Stack"
+    />
+    <meta
+      property="og:description"
+      content="Produtos próprios e ferramentas open source para Web, Mobile e Desktop: Trilha, ClaudeUsageTracker, DiscordKit e mais."
+    />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="Eric Freitas Sampaio · Desenvolvedor Full Stack"
+    />
+    <meta
+      name="twitter:description"
+      content="Produtos próprios e ferramentas open source para Web, Mobile e Desktop."
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Eric Freitas Sampaio",
+        "jobTitle": "Desenvolvedor Full Stack",
+        "email": "mailto:ericfreitas371@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Boa Vista",
+          "addressRegion": "RR",
+          "addressCountry": "BR"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Instituto Federal de Roraima"
+        },
+        "sameAs": ["https://github.com/freitaseric"]
+      }
+    </script>
+
+    <script>
+      try {
+        if (localStorage.getItem("eric_portfolio_theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (err) {}
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./styles.css?v=12" />
+    <script defer src="./app.js?v=12"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo" data-i18n="skipToContent"
+      >Pular para o conteúdo</a
+    >
+
+    <header class="site-header" id="site-header">
+      <div
+        class="scroll-progress"
+        id="scroll-progress"
+        aria-hidden="true"
+      ></div>
+      <div class="header-inner container">
+        <a class="brand" href="#inicio" aria-label="Eric Freitas Sampaio">
+          Eric Freitas<span class="brand-dot" aria-hidden="true">.</span>
+        </a>
+
+        <nav
+          class="desktop-nav"
+          aria-label="Navegação principal"
+          data-i18n-aria="navLabel"
+        >
+          <a class="nav-link" href="#projetos" data-i18n="navProjects"
+            >Projetos</a
+          >
+          <a class="nav-link" href="#stack" data-i18n="navStack">Stack</a>
+          <a class="nav-link" href="#trajetoria" data-i18n="navJourney"
+            >Trajetória</a
+          >
+          <a class="nav-link" href="#contato" data-i18n="navContact">Contato</a>
+        </nav>
+
+        <div class="header-controls">
+          <button
+            type="button"
+            class="header-icon-btn header-search-btn"
+            id="cmd-open-btn"
+            aria-haspopup="dialog"
+            aria-label="Abrir busca rápida"
+            data-i18n-aria="cmdOpenLabel"
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <line x1="20" y1="20" x2="16.5" y2="16.5" />
+            </svg>
+            <span class="header-kbd" id="cmd-kbd-hint">⌘K</span>
+          </button>
+
+          <button
+            type="button"
+            class="header-icon-btn header-theme-btn"
+            id="theme-toggle"
+            aria-pressed="false"
+            aria-label="Ativar tema escuro"
+          >
+            <svg
+              class="theme-icon theme-icon-moon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+            </svg>
+            <svg
+              class="theme-icon theme-icon-sun"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+              />
+            </svg>
+          </button>
+
+          <div
+            class="segmented lang-switch"
+            role="radiogroup"
+            aria-label="Selecionar idioma"
+            data-i18n-aria="langLabel"
+            data-lang-switch
+          >
+            <span class="segmented-thumb" aria-hidden="true"></span>
+            <button
+              type="button"
+              class="segmented-btn is-active"
+              role="radio"
+              aria-checked="true"
+              tabindex="0"
+              data-lang="pt-BR"
+            >
+              PT
+            </button>
+            <button
+              type="button"
+              class="segmented-btn"
+              role="radio"
+              aria-checked="false"
+              tabindex="-1"
+              data-lang="en"
+            >
+              EN
+            </button>
+          </div>
+
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+            aria-label="Abrir menu"
+            data-i18n-aria="menuOpenLabel"
+          >
+            <span class="menu-line" aria-hidden="true"></span>
+            <span class="menu-line" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-drawer" id="mobile-drawer" hidden>
+        <nav
+          class="mobile-nav container"
+          aria-label="Navegação móvel"
+          data-i18n-aria="mobileNavLabel"
+        >
+          <a class="mobile-nav-link" href="#projetos" data-i18n="navProjects"
+            >Projetos</a
+          >
+          <a class="mobile-nav-link" href="#stack" data-i18n="navStack"
+            >Stack</a
+          >
+          <a class="mobile-nav-link" href="#trajetoria" data-i18n="navJourney"
+            >Trajetória</a
+          >
+          <a class="mobile-nav-link" href="#contato" data-i18n="navContact"
+            >Contato</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <section id="inicio" class="hero">
+        <canvas
+          id="hero-canvas"
+          class="hero-canvas"
+          aria-hidden="true"
+        ></canvas>
+
+        <div class="hero-inner container">
+          <div class="hero-copy">
+            <h1 class="hero-title">
+              <span class="hero-word"
+                ><span class="hero-word-inner" style="--word-index: 0"
+                  >Eric</span
+                ></span
+              >
+              <span class="hero-word"
+                ><span class="hero-word-inner" style="--word-index: 1"
+                  >Freitas</span
+                ></span
+              >
+              <span class="hero-word"
+                ><span class="hero-word-inner" style="--word-index: 2"
+                  >Sampaio</span
+                ></span
+              >
+            </h1>
+            <p class="hero-subtitle" data-i18n="heroSubtitle">
+              Desenvolvedor fullstack construindo produtos próprios e
+              ferramentas open source para Web, Mobile e Desktop.
+            </p>
+            <div class="hero-cta-wrap">
+              <a class="btn-primary" href="#projetos" data-i18n="heroCta"
+                >Explorar projetos</a
+              >
+            </div>
+          </div>
+
+          <div
+            class="arch-stage"
+            aria-label="Demonstração multiplataforma"
+            data-i18n-aria="heroStageAria"
+          >
+            <div class="arch-bar">
+              <div
+                class="segmented stage-switcher"
+                role="tablist"
+                aria-label="Selecionar plataforma"
+                data-i18n-aria="platformSwitcherAria"
+              >
+                <span class="segmented-thumb" aria-hidden="true"></span>
+                <button
+                  type="button"
+                  class="segmented-btn is-active"
+                  role="tab"
+                  aria-selected="true"
+                  tabindex="0"
+                  aria-controls="stage-panel-web"
+                  id="stage-tab-web"
+                  data-surface="web"
+                >
+                  Web
+                </button>
+                <button
+                  type="button"
+                  class="segmented-btn"
+                  role="tab"
+                  aria-selected="false"
+                  tabindex="-1"
+                  aria-controls="stage-panel-mobile"
+                  id="stage-tab-mobile"
+                  data-surface="mobile"
+                >
+                  Mobile
+                </button>
+                <button
+                  type="button"
+                  class="segmented-btn"
+                  role="tab"
+                  aria-selected="false"
+                  tabindex="-1"
+                  aria-controls="stage-panel-desktop"
+                  id="stage-tab-desktop"
+                  data-surface="desktop"
+                >
+                  Desktop
+                </button>
+              </div>
+              <div class="arch-meta">
+                <p
+                  class="stage-caption"
+                  id="stage-caption"
+                  data-i18n="stageCaptionHint"
+                >
+                  Passe o cursor ou clique para conectar cada stack
+                </p>
+                <a
+                  class="arch-example"
+                  id="arch-example"
+                  href="#projeto-trilha"
+                >
+                  <span class="arch-example-prefix" id="arch-example-prefix"
+                    >Em destaque:</span
+                  >
+                  <span class="arch-example-name" id="arch-example-name"
+                    >Trilha</span
+                  >
+                  <span class="arch-example-arrow" aria-hidden="true">↓</span>
+                </a>
+              </div>
+            </div>
+
+            <div
+              class="stage-viewport"
+              id="stage-viewport"
+              data-active-surface="web"
+            >
+              <svg
+                class="arch-wires"
+                id="arch-wires"
+                width="100"
+                height="100"
+                aria-hidden="true"
+              ></svg>
+              <div
+                class="stage-panel is-active"
+                id="stage-panel-web"
+                role="tabpanel"
+                aria-labelledby="stage-tab-web"
+              >
+                <div class="arch-grid">
+                  <div class="arch-lane">
+                    <div class="arch-lane-head">
+                      <svg
+                        class="arch-icon"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <rect x="3" y="4" width="18" height="16" rx="2" />
+                        <line x1="3" y1="9" x2="21" y2="9" />
+                      </svg>
+                      <span data-i18n="surfaceWebFrontendTitle">Frontend</span>
+                    </div>
+                    <div class="arch-tiles">
+                      <button
+                        type="button"
+                        class="arch-tile"
+                        data-track="ts"
+                        aria-pressed="false"
+                      >
+                        <span class="arch-tile-lead"
+                          ><span
+                            class="arch-dot arch-dot-ts"
+                            aria-hidden="true"
+                          ></span
+                          >Next.js</span
+                        >
+                        <span class="arch-tile-sub"
+                          >React · ShadCN · TailwindCSS</span
+                        >
+                      </button>
+                      <button
+                        type="button"
+                        class="arch-tile"
+                        data-track="elixir"
+                        aria-pressed="false"
+                      >
+                        <span class="arch-tile-lead"
+                          ><span
+                            class="arch-dot arch-dot-elixir"
+                            aria-hidden="true"
+                          ></span
+                          >LiveView</span
+                        >
+                        <span class="arch-tile-sub"
+                          >Phoenix · HEEx · DaisyUI · TailwindCSS</span
+                        >
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="arch-lane">
+                    <div class="arch-lane-head">
+                      <svg
+                        class="arch-icon"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <rect x="3" y="4" width="18" height="6" rx="1.5" />
+                        <rect x="3" y="14" width="18" height="6" rx="1.5" />
+                      </svg>
+                      <span data-i18n="surfaceWebServerTitle">Servidor</span>
+                    </div>
+                    <div class="arch-tiles">
+                      <button
+                        type="button"
+                        class="arch-tile"
+                        data-track="ts"
+                        aria-pressed="false"
+                      >
+                        <span class="arch-tile-lead"
+                          ><span
+                            class="arch-dot arch-dot-ts"
+                            aria-hidden="true"
+                          ></span
+                          >Node.js</span
+                        >
+                        <span class="arch-tile-sub">TypeScript · Fastify</span>
+                      </button>
+                      <button
+                        type="button"
+                        class="arch-tile"
+                        data-track="elixir"
+                        aria-pressed="false"
+                      >
+                        <span class="arch-tile-lead"
+                          ><span
+                            class="arch-dot arch-dot-elixir"
+                            aria-hidden="true"
+                          ></span
+                          >Phoenix</span
+                        >
+                        <span class="arch-tile-sub">Elixir</span>
+                      </button>
+                      <button
+                        type="button"
+                        class="arch-tile"
+                        data-track="go"
+                        aria-pressed="false"
+                      >
+                        <span class="arch-tile-lead"
+                          ><span
+                            class="arch-dot arch-dot-go"
+                            aria-hidden="true"
+                          ></span
+                          >Go</span
+                        >
+                        <span class="arch-tile-sub">net/http</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="arch-lane">
+                    <div class="arch-lane-head">
+                      <svg
+                        class="arch-icon"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <ellipse cx="12" cy="6" rx="8" ry="3" />
+                        <path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6" />
+                        <path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" />
+                      </svg>
+                      <span data-i18n="surfaceWebDataTitle">Dados</span>
+                    </div>
+                    <div class="arch-tiles">
+                      <button
+                        type="button"
+                        class="arch-tile"
+                        data-track="ts"
+                        aria-pressed="false"
+                      >
+                        <span class="arch-tile-lead"
+                          ><span
+                            class="arch-dot arch-dot-ts"
+                            aria-hidden="true"
+                          ></span
+                          >Drizzle</span
+                        >
+                        <span class="arch-tile-sub">PostgreSQL</span>
+                      </button>
+                      <button
+                        type="button"
+                        class="arch-tile"
+                        data-track="elixir"
+                        aria-pressed="false"
+                      >
+                        <span class="arch-tile-lead"
+                          ><span
+                            class="arch-dot arch-dot-elixir"
+                            aria-hidden="true"
+                          ></span
+                          >Ecto</span
+                        >
+                        <span class="arch-tile-sub">PostgreSQL</span>
+                      </button>
+                      <button
+                        type="button"
+                        class="arch-tile"
+                        data-track="go"
+                        aria-pressed="false"
+                      >
+                        <span class="arch-tile-lead"
+                          ><span
+                            class="arch-dot arch-dot-go"
+                            aria-hidden="true"
+                          ></span
+                          >sqlc</span
+                        >
+                        <span class="arch-tile-sub">PostgreSQL</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="stage-panel"
+                id="stage-panel-mobile"
+                role="tabpanel"
+                aria-labelledby="stage-tab-mobile"
+                hidden
+              >
+                <div class="arch-grid">
+                  <div class="arch-lane">
+                    <div class="arch-lane-head">
+                      <svg
+                        class="arch-icon"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <rect x="7" y="2" width="10" height="20" rx="2" />
+                        <line x1="11" y1="18" x2="13" y2="18" />
+                      </svg>
+                      <span data-i18n="surfaceMobileUiTitle">App</span>
+                    </div>
+                    <div class="arch-tiles">
+                      <button
+                        type="button"
+                        class="arch-tile"
+                        data-track="ts"
+                        aria-pressed="false"
+                      >
+                        <span class="arch-tile-lead"
+                          ><span
+                            class="arch-dot arch-dot-ts"
+                            aria-hidden="true"
+                          ></span
+                          >Expo</span
+                        >
+                        <span class="arch-tile-sub"
+                          >React Native · TypeScript</span
+                        >
+                      </button>
+                      <button
+                        type="button"
+                        class="arch-tile"
+                        data-track="ts"
+                        aria-pressed="false"
+                      >
+                        <span class="arch-tile-lead"
+                          ><span
+                            class="arch-dot arch-dot-ts"
+                            aria-hidden="true"
+                          ></span
+                          >iOS &amp; Android</span
+                        >
+                        <span
+                          class="arch-tile-sub"
+                          data-i18n="archMobileTargets"
+                          >Expo Router · UI multiplataforma</span
+                        >
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="arch-lane">
+                    <div class="arch-lane-head">
+                      <svg
+                        class="arch-icon"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <rect x="3" y="4" width="18" height="6" rx="1.5" />
+                        <rect x="3" y="14" width="18" height="6" rx="1.5" />
+                      </svg>
+                      <span data-i18n="surfaceMobileApiTitle">API</span>
+                    </div>
+                    <div class="arch-tiles">
+                      <button
+                        type="button"
+                        class="arch-tile"
+                        data-track="ts"
+                        aria-pressed="false"
+                      >
+                        <span class="arch-tile-lead"
+                          ><span
+                            class="arch-dot arch-dot-ts"
+                            aria-hidden="true"
+                          ></span
+                          >Fastify</span
+                        >
+                        <span class="arch-tile-sub">Node.js · TypeScript</span>
+                      </button>
+                      <button
+                        type="button"
+                        class="arch-tile"
+                        data-track="elixir"
+                        aria-pressed="false"
+                      >
+                        <span class="arch-tile-lead"
+                          ><span
+                            class="arch-dot arch-dot-elixir"
+                            aria-hidden="true"
+                          ></span
+                          >Phoenix</span
+                        >
+                        <span class="arch-tile-sub">Elixir · REST</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="arch-lane">
+                    <div class="arch-lane-head">
+                      <svg
+                        class="arch-icon"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <ellipse cx="12" cy="6" rx="8" ry="3" />
+                        <path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6" />
+                        <path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" />
+                      </svg>
+                      <span data-i18n="surfaceMobileDataTitle">Dados</span>
+                    </div>
+                    <div class="arch-tiles">
+                      <button
+                        type="button"
+                        class="arch-tile"
+                        data-track="ts"
+                        aria-pressed="false"
+                      >
+                        <span class="arch-tile-lead"
+                          ><span
+                            class="arch-dot arch-dot-ts"
+                            aria-hidden="true"
+                          ></span
+                          >Expo SQLite</span
+                        >
+                        <span class="arch-tile-sub">SQLite</span>
+                      </button>
+                      <button
+                        type="button"
+                        class="arch-tile"
+                        data-track="elixir"
+                        aria-pressed="false"
+                      >
+                        <span class="arch-tile-lead"
+                          ><span
+                            class="arch-dot arch-dot-elixir"
+                            aria-hidden="true"
+                          ></span
+                          >PostgreSQL</span
+                        >
+                        <span class="arch-tile-sub">Drizzle · Ecto</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="stage-panel"
+                id="stage-panel-desktop"
+                role="tabpanel"
+                aria-labelledby="stage-tab-desktop"
+                hidden
+              >
+                <div class="arch-grid">
+                  <div class="arch-lane">
+                    <div class="arch-lane-head">
+                      <svg
+                        class="arch-icon"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <rect x="3" y="4" width="18" height="16" rx="2" />
+                        <line x1="3" y1="9" x2="21" y2="9" />
+                      </svg>
+                      <span data-i18n="surfaceDesktopUiTitle">Interface</span>
+                    </div>
+                    <div class="arch-tiles">
+                      <button
+                        type="button"
+                        class="arch-tile"
+                        data-track="swift"
+                        aria-pressed="false"
+                      >
+                        <span class="arch-tile-lead"
+                          ><span
+                            class="arch-dot arch-dot-swift"
+                            aria-hidden="true"
+                          ></span
+                          >SwiftUI</span
+                        >
+                        <span class="arch-tile-sub">Swift · Swift Charts</span>
+                      </button>
+                      <button
+                        type="button"
+                        class="arch-tile"
+                        data-track="tauri"
+                        aria-pressed="false"
+                      >
+                        <span class="arch-tile-lead"
+                          ><span
+                            class="arch-dot arch-dot-ts"
+                            aria-hidden="true"
+                          ></span
+                          >Tauri</span
+                        >
+                        <span class="arch-tile-sub">React · TypeScript</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="arch-lane">
+                    <div class="arch-lane-head">
+                      <svg
+                        class="arch-icon"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <rect x="3" y="4" width="18" height="6" rx="1.5" />
+                        <rect x="3" y="14" width="18" height="6" rx="1.5" />
+                      </svg>
+                      <span data-i18n="surfaceDesktopSystemTitle">Sistema</span>
+                    </div>
+                    <div class="arch-tiles">
+                      <button
+                        type="button"
+                        class="arch-tile"
+                        data-track="swift"
+                        aria-pressed="false"
+                      >
+                        <span class="arch-tile-lead"
+                          ><span
+                            class="arch-dot arch-dot-swift"
+                            aria-hidden="true"
+                          ></span
+                          >macOS</span
+                        >
+                        <span class="arch-tile-sub"
+                          >MenuBarExtra · Keychain</span
+                        >
+                      </button>
+                      <button
+                        type="button"
+                        class="arch-tile"
+                        data-track="tauri"
+                        aria-pressed="false"
+                      >
+                        <span class="arch-tile-lead"
+                          ><span
+                            class="arch-dot arch-dot-ts"
+                            aria-hidden="true"
+                          ></span
+                          >Rust</span
+                        >
+                        <span
+                          class="arch-tile-sub"
+                          data-i18n="archDesktopSystem"
+                          >Tauri Core · WebView</span
+                        >
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="arch-lane">
+                    <div class="arch-lane-head">
+                      <svg
+                        class="arch-icon"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <ellipse cx="12" cy="6" rx="8" ry="3" />
+                        <path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6" />
+                        <path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" />
+                      </svg>
+                      <span data-i18n="surfaceDesktopDataTitle">Dados</span>
+                    </div>
+                    <div class="arch-tiles">
+                      <button
+                        type="button"
+                        class="arch-tile"
+                        data-track="swift"
+                        aria-pressed="false"
+                      >
+                        <span class="arch-tile-lead"
+                          ><span
+                            class="arch-dot arch-dot-swift"
+                            aria-hidden="true"
+                          ></span
+                          >SwiftData</span
+                        >
+                        <span class="arch-tile-sub">macOS</span>
+                      </button>
+                      <button
+                        type="button"
+                        class="arch-tile"
+                        data-track="tauri"
+                        aria-pressed="false"
+                      >
+                        <span class="arch-tile-lead"
+                          ><span
+                            class="arch-dot arch-dot-ts"
+                            aria-hidden="true"
+                          ></span
+                          >SQLite</span
+                        >
+                        <span
+                          class="arch-tile-sub"
+                          data-i18n="archDesktopSqlite"
+                          >Rust · Banco local</span
+                        >
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projetos" class="section-dark">
+        <div class="container">
+          <h2 class="section-title reveal" data-i18n="projectsHeading">
+            Projetos selecionados
+          </h2>
+
+          <div class="projects-list">
+            <article class="project-band reveal" id="projeto-trilha">
+              <div class="project-info">
+                <h3 class="project-title">Trilha</h3>
+                <p class="project-meta" data-i18n="trilhaMeta">
+                  Projeto pessoal · Aplicação web autohospedada
+                </p>
+                <p class="project-desc" data-i18n="trilhaDesc">
+                  Gestor autohospedado de projetos de software com histórico
+                  automático. Registra deploys, repositórios e eventos do GitHub
+                  em trilha de auditoria com o mínimo de digitação manual.
+                </p>
+                <p class="project-stack">
+                  Elixir · Phoenix LiveView · Ecto · PostgreSQL · Tailwind CSS ·
+                  DaisyUI · PWA
+                </p>
+                <div class="project-action">
+                  <button
+                    type="button"
+                    class="btn-primary"
+                    data-open-project="trilha"
+                    data-i18n="viewDetails"
+                  >
+                    Ver detalhes
+                  </button>
+                </div>
+              </div>
+
+              <div class="project-visual">
+                <div
+                  class="trilha-board"
+                  aria-label="Prévia interativa do projeto Trilha"
+                  data-i18n-aria="trilhaPreviewAria"
+                >
+                  <div class="trilha-board-top">
+                    <span class="trilha-board-name">Trilha</span>
+                    <span class="trilha-progress-text" id="trilha-progress-text"
+                      >2 / 4</span
+                    >
+                  </div>
+                  <div class="trilha-progress-track" aria-hidden="true">
+                    <span
+                      class="trilha-progress-bar"
+                      id="trilha-progress-bar"
+                    ></span>
+                  </div>
+                  <ul class="trilha-tasks" id="trilha-tasks">
+                    <li>
+                      <button
+                        type="button"
+                        class="trilha-task is-done"
+                        data-task-index="0"
+                        aria-pressed="true"
+                      >
+                        <span class="task-check" aria-hidden="true"></span>
+                        <span class="task-label" data-i18n="trilhaTask1"
+                          >Conectar repositório e espelhar eventos do
+                          GitHub</span
+                        >
+                      </button>
+                    </li>
+                    <li>
+                      <button
+                        type="button"
+                        class="trilha-task is-done"
+                        data-task-index="1"
+                        aria-pressed="true"
+                      >
+                        <span class="task-check" aria-hidden="true"></span>
+                        <span class="task-label" data-i18n="trilhaTask2"
+                          >Registrar deploy em produção (PostgreSQL 18)</span
+                        >
+                      </button>
+                    </li>
+                    <li>
+                      <button
+                        type="button"
+                        class="trilha-task"
+                        data-task-index="2"
+                        aria-pressed="false"
+                      >
+                        <span class="task-check" aria-hidden="true"></span>
+                        <span class="task-label" data-i18n="trilhaTask3"
+                          >Auditar histórico automático de status</span
+                        >
+                      </button>
+                    </li>
+                    <li>
+                      <button
+                        type="button"
+                        class="trilha-task"
+                        data-task-index="3"
+                        aria-pressed="false"
+                      >
+                        <span class="task-check" aria-hidden="true"></span>
+                        <span class="task-label" data-i18n="trilhaTask4"
+                          >Exportar relatório do período (JSON / CSV)</span
+                        >
+                      </button>
+                    </li>
+                  </ul>
+                  <p class="preview-hint" data-i18n="trilhaHint">
+                    Clique nos marcos acima para testar o acompanhamento.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="project-band project-band-reverse reveal"
+              id="projeto-claude"
+            >
+              <div class="project-info">
+                <h3 class="project-title">ClaudeUsageTracker</h3>
+                <p class="project-meta" data-i18n="claudeMeta">
+                  Projeto pessoal · App nativo macOS (Menu Bar)
+                </p>
+                <p class="project-desc" data-i18n="claudeDesc">
+                  Aplicativo nativo na barra de menus do macOS para acompanhar a
+                  sessão de 5h e a cota semanal do Claude, com histórico de 24h
+                  em Swift Charts, projeção linear de limite, alertas em 80%/95%
+                  e atalho ⌃⌥⌘U.
+                </p>
+                <p class="project-stack">
+                  Swift · SwiftUI · SwiftData · Swift Charts · macOS
+                </p>
+                <div class="project-action">
+                  <button
+                    type="button"
+                    class="btn-primary"
+                    data-open-project="claude"
+                    data-i18n="viewDetails"
+                  >
+                    Ver detalhes
+                  </button>
+                </div>
+              </div>
+
+              <div class="project-visual">
+                <div
+                  class="claude-popover"
+                  aria-label="Simulador do aplicativo ClaudeUsageTracker"
+                  data-i18n-aria="claudePreviewAria"
+                >
+                  <div class="claude-popover-head">
+                    <span class="claude-app-name">ClaudeUsageTracker</span>
+                    <div
+                      class="segmented plan-switcher"
+                      role="radiogroup"
+                      aria-label="Plano Claude"
+                      data-i18n-aria="planSwitcherAria"
+                    >
+                      <span class="segmented-thumb" aria-hidden="true"></span>
+                      <button
+                        type="button"
+                        class="segmented-btn is-active"
+                        role="radio"
+                        aria-checked="true"
+                        tabindex="0"
+                        data-plan="pro"
+                      >
+                        Pro
+                      </button>
+                      <button
+                        type="button"
+                        class="segmented-btn"
+                        role="radio"
+                        aria-checked="false"
+                        tabindex="-1"
+                        data-plan="max"
+                      >
+                        Max
+                      </button>
+                      <button
+                        type="button"
+                        class="segmented-btn"
+                        role="radio"
+                        aria-checked="false"
+                        tabindex="-1"
+                        data-plan="ultra"
+                      >
+                        Ultra
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="claude-gauge-row">
+                    <svg
+                      class="claude-ring"
+                      viewBox="0 0 120 120"
+                      width="120"
+                      height="120"
+                      aria-hidden="true"
+                    >
+                      <circle class="claude-ring-bg" cx="60" cy="60" r="50" />
+                      <circle
+                        class="claude-ring-fill"
+                        id="claude-ring-fill"
+                        cx="60"
+                        cy="60"
+                        r="50"
+                      />
+                    </svg>
+                    <div class="claude-metrics">
+                      <p class="claude-pct" id="claude-pct">68%</p>
+                      <p
+                        class="claude-metric-label"
+                        id="claude-metric-label"
+                        data-i18n="claudeRemaining"
+                      >
+                        Sessão atual (5h) · disponível
+                      </p>
+                      <p class="claude-reset" id="claude-reset">
+                        Renova em 2h 40m
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="claude-session-block">
+                    <div class="claude-session-head">
+                      <span data-i18n="claudeSessionLabel"
+                        >Uso semanal (7 dias)</span
+                      >
+                      <span class="tabular" id="claude-session-pct">32%</span>
+                    </div>
+                    <div class="claude-session-track" aria-hidden="true">
+                      <span
+                        class="claude-session-bar"
+                        id="claude-session-bar"
+                      ></span>
+                    </div>
+                  </div>
+                  <p class="preview-hint" data-i18n="claudeHint">
+                    Alertas em 80% e 95% · Histórico 24h em Swift Charts ·
+                    Atalho ⌃⌥⌘U
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-band reveal" id="projeto-discordkit">
+              <div class="project-info">
+                <h3 class="project-title">DiscordKit</h3>
+                <p class="project-meta" data-i18n="discordkitMeta">
+                  Open source · v0.1.0 · MIT · Biblioteca Go
+                </p>
+                <p class="project-desc" data-i18n="discordkitDesc">
+                  Camada ergonômica em Go sobre o discordgo sem esconder seus
+                  tipos nativos. Traz router unificado, custom_id parametrizado,
+                  DSL tipada com diff/sync de comandos, Components V2 e máquina
+                  de estados de resposta.
+                </p>
+                <p class="project-stack">Go · discordgo</p>
+                <div class="project-action">
+                  <button
+                    type="button"
+                    class="btn-primary"
+                    data-open-project="discordkit"
+                    data-i18n="viewDetails"
+                  >
+                    Ver detalhes
+                  </button>
+                </div>
+              </div>
+
+              <div class="project-visual">
+                <div
+                  class="discordkit-preview"
+                  aria-label="Prévia interativa do DiscordKit"
+                  data-i18n-aria="discordkitPreviewAria"
+                >
+                  <div class="discordkit-head">
+                    <span class="claude-app-name">discordkit</span>
+                    <div
+                      class="segmented dk-switcher"
+                      role="tablist"
+                      aria-label="Recursos do DiscordKit"
+                      data-i18n-aria="dkTabsAria"
+                    >
+                      <span class="segmented-thumb" aria-hidden="true"></span>
+                      <button
+                        type="button"
+                        class="segmented-btn is-active"
+                        role="tab"
+                        aria-selected="true"
+                        tabindex="0"
+                        data-dk-tab="router"
+                      >
+                        Router
+                      </button>
+                      <button
+                        type="button"
+                        class="segmented-btn"
+                        role="tab"
+                        aria-selected="false"
+                        tabindex="-1"
+                        data-dk-tab="sync"
+                      >
+                        Sync
+                      </button>
+                      <button
+                        type="button"
+                        class="segmented-btn"
+                        role="tab"
+                        aria-selected="false"
+                        tabindex="-1"
+                        data-dk-tab="components"
+                      >
+                        UI V2
+                      </button>
+                    </div>
+                  </div>
+                  <pre class="dk-code"><code id="dk-code"></code></pre>
+                  <p class="preview-hint" id="dk-caption"></p>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="more-projects reveal">
+            <h2 class="section-title" data-i18n="moreProjectsHeading">
+              Mais projetos e experimentos
+            </h2>
+            <div
+              class="secondary-projects-grid"
+              id="secondary-projects-grid"
+            ></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="stack" class="section-light">
+        <div class="container">
+          <div class="section-head-split reveal">
+            <h2 class="section-title" data-i18n="stackHeading">
+              Stack técnica
+            </h2>
+
+            <div
+              class="segmented stack-filter"
+              role="tablist"
+              aria-label="Filtrar por camada técnica"
+              data-i18n-aria="stackFilterAria"
+            >
+              <span class="segmented-thumb" aria-hidden="true"></span>
+              <button
+                type="button"
+                class="segmented-btn is-active"
+                role="tab"
+                aria-selected="true"
+                tabindex="0"
+                data-filter="all"
+                data-i18n="filterAll"
+              >
+                Tudo
+              </button>
+              <button
+                type="button"
+                class="segmented-btn"
+                role="tab"
+                aria-selected="false"
+                tabindex="-1"
+                data-filter="web"
+              >
+                Web
+              </button>
+              <button
+                type="button"
+                class="segmented-btn"
+                role="tab"
+                aria-selected="false"
+                tabindex="-1"
+                data-filter="backend"
+              >
+                Backend
+              </button>
+              <button
+                type="button"
+                class="segmented-btn"
+                role="tab"
+                aria-selected="false"
+                tabindex="-1"
+                data-filter="mobile"
+              >
+                Mobile
+              </button>
+              <button
+                type="button"
+                class="segmented-btn"
+                role="tab"
+                aria-selected="false"
+                tabindex="-1"
+                data-filter="desktop"
+              >
+                Desktop
+              </button>
+              <button
+                type="button"
+                class="segmented-btn"
+                role="tab"
+                aria-selected="false"
+                tabindex="-1"
+                data-filter="database"
+                data-i18n="filterDatabase"
+              >
+                Banco de dados
+              </button>
+            </div>
+          </div>
+
+          <div class="stack-rows" id="stack-rows">
+            <div class="stack-row reveal" data-category="web">
+              <h3 class="stack-category">Web</h3>
+              <p class="stack-items">
+                Next.js · TypeScript · Vite · TailwindCSS · React · Phoenix ·
+                Elixir
+              </p>
+              <p class="stack-note" data-i18n="stackWebNote">
+                Interfaces rápidas, acessíveis e aplicações fullstack orientadas
+                a produto.
+              </p>
+            </div>
+
+            <div class="stack-row reveal" data-category="backend">
+              <h3 class="stack-category">Backend</h3>
+              <p class="stack-items">Go · Fastify · Elixir · Bun</p>
+              <p class="stack-note" data-i18n="stackBackendNote">
+                APIs de baixa latência, processos concorrentes, CLIs e serviços
+                resilientes.
+              </p>
+            </div>
+
+            <div class="stack-row reveal" data-category="mobile">
+              <h3 class="stack-category">Mobile</h3>
+              <p class="stack-items">Expo</p>
+              <p class="stack-note" data-i18n="stackMobileNote">
+                Aplicativos multiplataforma com entrega contínua para iOS e
+                Android.
+              </p>
+            </div>
+
+            <div class="stack-row reveal" data-category="desktop">
+              <h3 class="stack-category">Desktop</h3>
+              <p class="stack-items">
+                Swift · SwiftUI · Tauri · Rust · TypeScript
+              </p>
+              <p class="stack-note" data-i18n="stackDesktopNote">
+                Apps nativos leves integrados ao sistema operacional.
+              </p>
+            </div>
+
+            <div class="stack-row reveal" data-category="database">
+              <h3 class="stack-category" data-i18n="stackDatabaseTitle">
+                Banco de dados
+              </h3>
+              <p class="stack-items">PostgreSQL · SQLite</p>
+              <p class="stack-note" data-i18n="stackDatabaseNote">
+                Persistência local embarcada e modelagem relacional escalável.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="trajetoria" class="section-tinted">
+        <div class="container">
+          <div class="journey-header reveal">
+            <h2 class="section-title" data-i18n="journeyHeading">Trajetória</h2>
+            <p class="journey-intro" data-i18n="journeyIntro">
+              Formação acadêmica e desenvolvimento autoral de produtos próprios
+              e bibliotecas open source.
+            </p>
+          </div>
+
+          <div class="journey-list" id="journey-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contato" class="section-contact">
+      <div class="contact-arc" aria-hidden="true"></div>
+      <div class="contact-arc contact-arc-cobalt" aria-hidden="true"></div>
+      <div class="container contact-inner">
+        <div class="contact-main reveal">
+          <h2
+            class="section-title section-title-light"
+            data-i18n="contactHeading"
+          >
+            Vamos conversar
+          </h2>
+          <p class="contact-lead" data-i18n="contactLead">
+            Disponível para projetos sob medida, colaborações técnicas e
+            oportunidades fullstack em Web, Mobile e Desktop.
+          </p>
+
+          <div class="contact-cta-row">
+            <button
+              type="button"
+              class="btn-primary"
+              id="copy-email-btn"
+              data-i18n="copyEmailBtn"
+            >
+              Copiar e-mail
+            </button>
+            <span
+              class="copy-feedback"
+              id="copy-feedback"
+              role="status"
+              aria-live="polite"
+            ></span>
+          </div>
+
+          <ul class="contact-links" id="contact-links"></ul>
+        </div>
+
+        <div class="footer-colophon">
+          <p class="colophon-copy" data-i18n="colophonCopy">
+            © 2026 Eric Freitas Sampaio. Construído em HTML, CSS e JavaScript.
+          </p>
+          <a class="back-to-top" href="#inicio" data-i18n="backToTop"
+            >Voltar ao topo</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <dialog
+      id="project-dialog"
+      class="project-dialog"
+      closedby="any"
+      aria-labelledby="dialog-title"
+    >
+      <div class="dialog-panel" id="dialog-panel">
+        <div class="dialog-hero">
+          <svg
+            class="dialog-hero-orb"
+            width="320"
+            height="320"
+            viewBox="0 0 320 320"
+            fill="none"
+            aria-hidden="true"
+          >
+            <circle
+              cx="240"
+              cy="70"
+              r="118"
+              stroke="currentColor"
+              stroke-width="28"
+              stroke-opacity="0.16"
+              stroke-dasharray="220 90"
+            />
+            <circle
+              cx="240"
+              cy="70"
+              r="68"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-opacity="0.24"
+            />
+          </svg>
+
+          <div class="dialog-header">
+            <div class="dialog-heading-group">
+              <h2 class="dialog-title" id="dialog-title"></h2>
+              <p class="dialog-meta" id="dialog-meta"></p>
+            </div>
+            <button
+              type="button"
+              class="dialog-close"
+              id="dialog-close"
+              aria-label="Fechar janela"
+              data-i18n-aria="dialogCloseLabel"
+            >
+              <span aria-hidden="true">×</span>
+            </button>
+          </div>
+
+          <div class="dialog-toolbar">
+            <div
+              class="segmented dialog-tabs"
+              role="tablist"
+              aria-label="Seções do projeto"
+              data-i18n-aria="dialogTabsAria"
+            >
+              <span class="segmented-thumb" aria-hidden="true"></span>
+              <button
+                type="button"
+                class="segmented-btn is-active"
+                role="tab"
+                aria-selected="true"
+                tabindex="0"
+                aria-controls="dialog-tab-overview"
+                id="dialog-btn-overview"
+                data-dialog-tab="overview"
+                data-i18n="dialogTabOverview"
+              >
+                Visão geral
+              </button>
+              <button
+                type="button"
+                class="segmented-btn"
+                role="tab"
+                aria-selected="false"
+                tabindex="-1"
+                aria-controls="dialog-tab-arch"
+                id="dialog-btn-arch"
+                data-dialog-tab="arch"
+                data-i18n="dialogTabArch"
+              >
+                Arquitetura
+              </button>
+              <button
+                type="button"
+                class="segmented-btn"
+                role="tab"
+                aria-selected="false"
+                tabindex="-1"
+                aria-controls="dialog-tab-run"
+                id="dialog-btn-run"
+                data-dialog-tab="run"
+                data-i18n="dialogTabRun"
+              >
+                Uso rápido
+              </button>
+            </div>
+            <p class="dialog-stack" id="dialog-stack"></p>
+            <p class="dialog-live" id="dialog-live" hidden></p>
+          </div>
+        </div>
+
+        <div class="dialog-body" id="dialog-body">
+          <div
+            class="dialog-view is-active"
+            id="dialog-tab-overview"
+            role="tabpanel"
+            aria-labelledby="dialog-btn-overview"
+          >
+            <p class="dialog-description" id="dialog-description"></p>
+            <div
+              class="dialog-highlights-grid"
+              id="dialog-highlights-grid"
+            ></div>
+          </div>
+
+          <div
+            class="dialog-view"
+            id="dialog-tab-arch"
+            role="tabpanel"
+            aria-labelledby="dialog-btn-arch"
+            hidden
+          >
+            <div class="dialog-arch-flow" id="dialog-arch-flow"></div>
+            <div class="dialog-specs" id="dialog-specs"></div>
+          </div>
+
+          <div
+            class="dialog-view"
+            id="dialog-tab-run"
+            role="tabpanel"
+            aria-labelledby="dialog-btn-run"
+            hidden
+          >
+            <div class="dialog-terminal">
+              <div class="dialog-terminal-bar">
+                <span
+                  class="dialog-terminal-label"
+                  id="dialog-terminal-label"
+                ></span>
+                <button
+                  type="button"
+                  class="dialog-copy-btn"
+                  id="dialog-copy-btn"
+                  data-i18n="dialogCopyCmd"
+                >
+                  Copiar
+                </button>
+              </div>
+              <pre
+                class="dialog-terminal-code"
+              ><code id="dialog-cmd-code"></code></pre>
+            </div>
+            <p class="dialog-cmd-note" id="dialog-cmd-note"></p>
+          </div>
+        </div>
+
+        <div class="dialog-footer">
+          <div class="dialog-footer-actions" id="dialog-footer"></div>
+          <div class="dialog-stepper">
+            <span class="dialog-counter tabular" id="dialog-counter"
+              >1 / 5</span
+            >
+            <button
+              type="button"
+              class="dialog-step-btn"
+              id="dialog-prev"
+              aria-label="Projeto anterior"
+            >
+              <span aria-hidden="true">←</span>
+            </button>
+            <button
+              type="button"
+              class="dialog-step-btn"
+              id="dialog-next"
+              aria-label="Próximo projeto"
+            >
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog
+      id="cmd-palette"
+      class="cmd-palette"
+      closedby="any"
+      aria-label="Busca rápida"
+    >
+      <div class="cmd-box">
+        <div class="cmd-input-row">
+          <svg
+            class="cmd-input-icon"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <line x1="20" y1="20" x2="16.5" y2="16.5" />
+          </svg>
+          <input
+            type="text"
+            id="cmd-input"
+            class="cmd-input"
+            role="combobox"
+            aria-expanded="true"
+            aria-controls="cmd-list"
+            aria-autocomplete="list"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Buscar seções, projetos e ações"
+          />
+          <kbd class="cmd-esc">esc</kbd>
+        </div>
+        <ul class="cmd-list" id="cmd-list" role="listbox"></ul>
+        <p class="cmd-empty" id="cmd-empty" hidden data-i18n="cmdEmpty">
+          Nada encontrado
+        </p>
+        <div class="cmd-foot">
+          <span data-i18n="cmdHintNav">↑ ↓ navegar</span>
+          <span data-i18n="cmdHintRun">↵ abrir</span>
+          <span data-i18n="cmdHintClose">esc fechar</span>
+        </div>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

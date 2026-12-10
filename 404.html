@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Página não encontrada · Eric Freitas Sampaio</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      overflow: hidden;
+      background: #0C142B;
+      color: #F5F6FA;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .orbit {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: spin 24s linear infinite;
+    }
+    .orbit-a { right: -140px; top: -140px; width: 460px; height: 460px; border: 48px solid rgba(255, 77, 42, 0.24); border-top-color: rgba(255, 77, 42, 0.05); }
+    .orbit-b { left: -170px; bottom: -190px; width: 520px; height: 520px; border: 44px solid rgba(36, 88, 255, 0.2); border-right-color: rgba(36, 88, 255, 0.04); animation-direction: reverse; animation-duration: 30s; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    main { position: relative; z-index: 1; max-width: 560px; }
+    h1 {
+      margin: 0;
+      font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+      font-size: clamp(5rem, 22vw, 10rem);
+      font-weight: 800;
+      line-height: 0.9;
+      letter-spacing: -0.05em;
+      animation: rise 760ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    h1 span { color: #FF4D2A; }
+    p { margin: 20px 0 0; color: #A7B4D1; animation: rise 760ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both; }
+    a {
+      display: inline-flex;
+      margin-top: 28px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      background: #FF4D2A;
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(255, 77, 42, 0.32);
+      transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 180ms ease-out;
+      animation: rise 760ms cubic-bezier(0.16, 1, 0.3, 1) 220ms both;
+    }
+    a:hover { background: #E03A1A; transform: translateY(-2px) scale(1.03); }
+    a:focus-visible { outline: 2px solid #F5F6FA; outline-offset: 4px; }
+    @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="orbit orbit-a" aria-hidden="true"></div>
+  <div class="orbit orbit-b" aria-hidden="true"></div>
+  <main>
+    <h1>404<span>.</span></h1>
+    <p>Essa página não existe ou mudou de lugar. O portfólio continua no mesmo endereço.</p>
+    <a href="/">Voltar ao início</a>
+  </main>
+</body>
+</html>
