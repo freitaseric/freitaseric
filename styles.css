@@ -2446,6 +2446,47 @@ a {
   display: none;
 }
 
+.dk-install {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-dark);
+  background-color: rgba(12, 20, 43, 0.72);
+  color: var(--ink-on-dark);
+  font-size: var(--text-sm);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out);
+}
+
+.dk-install:hover {
+  border-color: var(--accent);
+}
+
+.dk-install-cmd {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: var(--ink-on-dark);
+}
+
+.dk-install-cmd::before {
+  content: "$ ";
+  color: var(--accent);
+}
+
+.dk-install-action {
+  flex-shrink: 0;
+  font-weight: 700;
+  color: var(--accent);
+}
+
 /* Contact print button */
 button.contact-link {
   padding-inline: 0;

@@ -408,6 +408,27 @@
 				dialogTabRun: "Uso rápido",
 				dialogCopyCmd: "Copiar",
 				dialogCopied: "Copiado",
+				cmdOpenLabel: "Abrir busca rápida",
+				cmdPlaceholder: "Buscar seções, projetos e ações",
+				cmdEmpty: "Nada encontrado",
+				cmdHintNav: "↑ ↓ navegar",
+				cmdHintRun: "↵ abrir",
+				cmdHintClose: "esc fechar",
+				cmdGroupGo: "Navegar",
+				cmdGroupProjects: "Projetos",
+				cmdGroupActions: "Ações",
+				cmdGoTop: "Início",
+				cmdProjectHint: "Ver detalhes",
+				cmdCopyEmail: "Copiar e-mail",
+				cmdSendEmail: "Enviar e-mail",
+				cmdOpenGithub: "Abrir GitHub",
+				cmdSwitchLang: "Mudar para English",
+				cmdToggleTheme: "Alternar tema claro e escuro",
+				cmdPrint: "Salvar currículo em PDF",
+				themeToDark: "Ativar tema escuro",
+				themeToLight: "Ativar tema claro",
+				printResume: "Salvar currículo (PDF)",
+				liveUpdated: "Última atividade no GitHub:",
 				dialogPrev: "Projeto anterior",
 				dialogNext: "Próximo projeto",
 				specLang: "Linguagem",
@@ -540,6 +561,27 @@
 				dialogTabRun: "Quick start",
 				dialogCopyCmd: "Copy",
 				dialogCopied: "Copied",
+				cmdOpenLabel: "Open quick search",
+				cmdPlaceholder: "Search sections, projects, and actions",
+				cmdEmpty: "Nothing found",
+				cmdHintNav: "↑ ↓ navigate",
+				cmdHintRun: "↵ open",
+				cmdHintClose: "esc close",
+				cmdGroupGo: "Navigate",
+				cmdGroupProjects: "Projects",
+				cmdGroupActions: "Actions",
+				cmdGoTop: "Top",
+				cmdProjectHint: "View details",
+				cmdCopyEmail: "Copy email",
+				cmdSendEmail: "Send email",
+				cmdOpenGithub: "Open GitHub",
+				cmdSwitchLang: "Switch to Português",
+				cmdToggleTheme: "Toggle light and dark theme",
+				cmdPrint: "Save resume as PDF",
+				themeToDark: "Switch to dark theme",
+				themeToLight: "Switch to light theme",
+				printResume: "Save resume (PDF)",
+				liveUpdated: "Last GitHub activity:",
 				dialogPrev: "Previous project",
 				dialogNext: "Next project",
 				specLang: "Language",
@@ -561,6 +603,10 @@
 	};
 
 	var PROJECT_ORDER = ["trilha", "claude", "discordkit", "astris", "aresta"];
+	var openProjectApi = null;
+	var toggleThemeApi = null;
+	var THEME_KEY = "eric_portfolio_theme";
+	var toastTimer = null;
 
 	/*
 	 * Detalhes extras exibidos no modal: fluxo de arquitetura, especificações e comando de uso.
@@ -865,28 +911,34 @@
 		var links = PORTFOLIO_DATA.contact.links;
 		for (var i = 0; i < links.length; i += 1) {
 			var item = links[i];
-			var li = document.createElement("li");
-
-			if (item.url) {
-				var anchor = document.createElement("a");
-				anchor.className = "contact-link";
-				anchor.href = item.url;
-				anchor.textContent =
-					typeof item.label === "object" ? item.label[state.lang] : item.label;
-				if (item.url.indexOf("http") === 0) {
-					anchor.target = "_blank";
-					anchor.rel = "noopener noreferrer";
-				}
-				li.appendChild(anchor);
-			} else {
-				var placeholder = document.createElement("span");
-				placeholder.className = "contact-placeholder";
-				placeholder.textContent = item.placeholder[state.lang];
-				li.appendChild(placeholder);
+			if (!item.url) {
+				continue;
 			}
-
+			var li = document.createElement("li");
+			var anchor = document.createElement("a");
+			anchor.className = "contact-link";
+			anchor.href = item.url;
+			anchor.textContent =
+				typeof item.label === "object" ? item.label[state.lang] : item.label;
+			if (item.url.indexOf("http") === 0) {
+				anchor.target = "_blank";
+				anchor.rel = "noopener noreferrer";
+			}
+			li.appendChild(anchor);
 			list.appendChild(li);
 		}
+
+		var printItem = document.createElement("li");
+		printItem.className = "contact-print";
+		var printBtn = document.createElement("button");
+		printBtn.type = "button";
+		printBtn.className = "contact-link";
+		printBtn.textContent = t("printResume");
+		printBtn.addEventListener("click", () => {
+			window.print();
+		});
+		printItem.appendChild(printBtn);
+		list.appendChild(printItem);
 	}
 
 	var TRACK_CAPTION_KEYS = {
@@ -1445,6 +1497,143 @@
 		}
 
 		setDialogTab(state.dialogTab);
+		loadDialogLive(state.activeProjectId, project);
+	}
+
+	function showToast(message) {
+		var el = document.getElementById("toast");
+		if (!el || !message) {
+			return;
+		}
+		el.textContent = message;
+		el.classList.add("is-visible");
+		if (toastTimer) {
+			window.clearTimeout(toastTimer);
+		}
+		toastTimer = window.setTimeout(() => {
+			el.classList.remove("is-visible");
+		}, 2400);
+	}
+
+	function parseGitHubRepo(project) {
+		var links = project && project.links ? project.links : [];
+		for (var i = 0; i < links.length; i += 1) {
+			var url = links[i].url || "";
+			var match = url.match(/^https:\/\/github\.com\/([^/]+)\/([^/#?]+)/);
+			if (match) {
+				return match[1] + "/" + match[2];
+			}
+		}
+		return null;
+	}
+
+	function formatLiveDate(iso) {
+		if (!iso) {
+			return "";
+		}
+		var date = new Date(iso);
+		if (Number.isNaN(date.getTime())) {
+			return "";
+		}
+		try {
+			return new Intl.DateTimeFormat(state.lang, {
+				month: "short",
+				year: "numeric",
+			}).format(date);
+		} catch (err) {
+			return iso.slice(0, 10);
+		}
+	}
+
+	function renderDialogLive(el, data) {
+		if (!el) {
+			return;
+		}
+		if (!data) {
+			el.hidden = true;
+			el.textContent = "";
+			return;
+		}
+		var parts = [];
+		if (data.tag) {
+			parts.push(data.tag);
+		}
+		if (typeof data.stars === "number" && data.stars > 0) {
+			parts.push("★ " + data.stars);
+		}
+		var formatted = formatLiveDate(data.pushedAt);
+		if (formatted) {
+			parts.push(t("liveUpdated") + " " + formatted);
+		}
+		if (!parts.length) {
+			el.hidden = true;
+			return;
+		}
+		el.textContent = parts.join(" · ");
+		el.hidden = false;
+	}
+
+	function loadDialogLive(projectId, project) {
+		var el = document.getElementById("dialog-live");
+		if (!el) {
+			return;
+		}
+		el.hidden = true;
+		el.textContent = "";
+		var slug = parseGitHubRepo(project);
+		if (!slug || typeof window.fetch !== "function") {
+			return;
+		}
+
+		var cacheKey = "eric_gh_" + slug;
+		try {
+			var raw = window.sessionStorage.getItem(cacheKey);
+			if (raw) {
+				var cached = JSON.parse(raw);
+				if (cached && Date.now() - cached.ts < 60 * 60 * 1000) {
+					renderDialogLive(el, cached.data);
+					return;
+				}
+			}
+		} catch (err) {
+			// Ignore storage errors
+		}
+
+		var headers = { Accept: "application/vnd.github+json" };
+		var repoReq = window
+			.fetch("https://api.github.com/repos/" + slug, { headers: headers })
+			.then((res) => (res.ok ? res.json() : null))
+			.catch(() => null);
+		var relReq = window
+			.fetch("https://api.github.com/repos/" + slug + "/releases/latest", {
+				headers: headers,
+			})
+			.then((res) => (res.ok ? res.json() : null))
+			.catch(() => null);
+
+		Promise.all([repoReq, relReq]).then((results) => {
+			var repo = results[0];
+			var rel = results[1];
+			if (!repo && !rel) {
+				return;
+			}
+			var data = {
+				stars: repo && typeof repo.stargazers_count === "number" ? repo.stargazers_count : 0,
+				pushedAt: repo && repo.pushed_at ? repo.pushed_at : "",
+				tag: rel && rel.tag_name ? rel.tag_name : "",
+			};
+			try {
+				window.sessionStorage.setItem(
+					cacheKey,
+					JSON.stringify({ ts: Date.now(), data: data }),
+				);
+			} catch (err) {
+				// Ignore storage errors
+			}
+			if (state.activeProjectId === projectId) {
+				renderDialogLive(el, data);
+			}
+		});
 	}
 
 	function applyLanguage(lang) {
@@ -1499,6 +1688,8 @@
 		renderJourney();
 		renderContactLinks();
 		renderProjectDialogContent();
+		updateThemeButton();
+		updateCmdCopy();
 
 		window.requestAnimationFrame(positionAllThumbs);
 	}
@@ -1758,6 +1949,26 @@
 		});
 
 		updateDiscordKitPreview();
+
+		var installBtn = document.getElementById("dk-install-btn");
+		if (installBtn) {
+			installBtn.addEventListener("click", () => {
+				var cmd = installBtn.getAttribute("data-copy") || "";
+				var label = installBtn.querySelector(".dk-install-action");
+				var done = () => {
+					if (label) {
+						label.textContent = t("dialogCopied");
+						window.setTimeout(() => {
+							label.textContent = t("dialogCopyCmd");
+						}, 1600);
+					}
+					showToast(t("dialogCopied") + ": " + cmd);
+				};
+				if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+					navigator.clipboard.writeText(cmd).then(done, () => {});
+				}
+			});
+		}
 	}
 
 	function initStackFilter() {
@@ -1845,6 +2056,8 @@
 				body.classList.add("is-swapping");
 			}
 		}
+
+		openProjectApi = openProject;
 
 		function closeProject() {
 			if (typeof dialog.close === "function" && dialog.open) {
@@ -2207,7 +2420,10 @@
 				height * 0.64,
 			);
 			ctx.lineWidth = 2;
-			ctx.strokeStyle = "rgba(12, 20, 43, 0.12)";
+			ctx.strokeStyle =
+				document.documentElement.getAttribute("data-theme") === "dark"
+					? "rgba(245, 246, 250, 0.16)"
+					: "rgba(12, 20, 43, 0.12)";
 			ctx.stroke();
 			ctx.restore();
 
@@ -2283,9 +2499,460 @@
 		startLoop();
 	}
 
+	function updateThemeButton() {
+		var btn = document.getElementById("theme-toggle");
+		var meta = document.querySelector('meta[name="theme-color"]');
+		var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+		if (btn) {
+			btn.setAttribute("aria-pressed", isDark ? "true" : "false");
+			btn.setAttribute("aria-label", t(isDark ? "themeToLight" : "themeToDark"));
+		}
+		if (meta) {
+			meta.setAttribute("content", isDark ? "#070B18" : "#F5F6FA");
+		}
+	}
+
+	function initThemeToggle() {
+		var btn = document.getElementById("theme-toggle");
+		if (!btn) {
+			return;
+		}
+
+		function applyTheme(dark) {
+			if (dark) {
+				document.documentElement.setAttribute("data-theme", "dark");
+			} else {
+				document.documentElement.removeAttribute("data-theme");
+			}
+			try {
+				window.localStorage.setItem(THEME_KEY, dark ? "dark" : "light");
+			} catch (err) {
+				// Ignore storage errors
+			}
+			updateThemeButton();
+		}
+
+		function toggleTheme(originX, originY) {
+			var nextDark =
+				document.documentElement.getAttribute("data-theme") !== "dark";
+
+			if (
+				typeof document.startViewTransition !== "function" ||
+				reducedMotionQuery.matches
+			) {
+				applyTheme(nextDark);
+				return;
+			}
+
+			var x = typeof originX === "number" ? originX : window.innerWidth / 2;
+			var y = typeof originY === "number" ? originY : 38;
+			var maxRadius = Math.hypot(
+				Math.max(x, window.innerWidth - x),
+				Math.max(y, window.innerHeight - y),
+			);
+
+			document.documentElement.classList.add("theme-transition");
+			var transition = document.startViewTransition(() => {
+				applyTheme(nextDark);
+			});
+
+			transition.ready
+				.then(() => {
+					document.documentElement.animate(
+						{
+							clipPath: [
+								"circle(0px at " + x + "px " + y + "px)",
+								"circle(" + maxRadius + "px at " + x + "px " + y + "px)",
+							],
+						},
+						{
+							duration: 480,
+							easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+							pseudoElement: "::view-transition-new(root)",
+						},
+					);
+				})
+				.catch(() => {});
+
+			transition.finished
+				.finally(() => {
+					document.documentElement.classList.remove("theme-transition");
+				})
+				.catch(() => {});
+		}
+
+		toggleThemeApi = toggleTheme;
+		btn.addEventListener("click", (event) => {
+			var rect = btn.getBoundingClientRect();
+			var x = event.clientX || rect.left + rect.width / 2;
+			var y = event.clientY || rect.top + rect.height / 2;
+			toggleTheme(x, y);
+		});
+		updateThemeButton();
+	}
+
+	function initScrollSpy() {
+		var sections = ["projetos", "stack", "trajetoria", "contato"]
+			.map((id) => document.getElementById(id))
+			.filter(Boolean);
+		var links = document.querySelectorAll(".nav-link, .mobile-nav-link");
+		if (!sections.length || !links.length) {
+			return;
+		}
+
+		var currentId = "";
+		function setCurrent(id) {
+			if (id === currentId) {
+				return;
+			}
+			currentId = id;
+			for (var i = 0; i < links.length; i += 1) {
+				var match = Boolean(id && links[i].getAttribute("href") === "#" + id);
+				links[i].classList.toggle("is-current", match);
+				if (match) {
+					links[i].setAttribute("aria-current", "true");
+				} else {
+					links[i].removeAttribute("aria-current");
+				}
+			}
+		}
+
+		var ticking = false;
+		function update() {
+			ticking = false;
+			var probe = window.scrollY + window.innerHeight * 0.35;
+			var active = "";
+			if (
+				window.innerHeight + window.scrollY >=
+				document.documentElement.scrollHeight - 40
+			) {
+				active = sections[sections.length - 1].id;
+			} else {
+				for (var i = 0; i < sections.length; i += 1) {
+					if (sections[i].offsetTop <= probe) {
+						active = sections[i].id;
+					}
+				}
+			}
+			setCurrent(active);
+		}
+
+		window.addEventListener(
+			"scroll",
+			() => {
+				if (!ticking) {
+					ticking = true;
+					window.requestAnimationFrame(update);
+				}
+			},
+			{ passive: true },
+		);
+		update();
+	}
+
+	function updateCmdCopy() {
+		var input = document.getElementById("cmd-input");
+		var dialog = document.getElementById("cmd-palette");
+		if (input) {
+			input.setAttribute("placeholder", t("cmdPlaceholder"));
+		}
+		if (dialog) {
+			dialog.setAttribute("aria-label", t("cmdOpenLabel"));
+		}
+	}
+
+	function initCommandPalette() {
+		var dialog = document.getElementById("cmd-palette");
+		var input = document.getElementById("cmd-input");
+		var list = document.getElementById("cmd-list");
+		var empty = document.getElementById("cmd-empty");
+		var openBtn = document.getElementById("cmd-open-btn");
+		var kbdHint = document.getElementById("cmd-kbd-hint");
+		if (!dialog || !input || !list || !empty) {
+			return;
+		}
+
+		var isMac = /Mac|iPhone|iPad/.test(navigator.platform || "");
+		if (kbdHint) {
+			kbdHint.textContent = isMac ? "⌘K" : "Ctrl K";
+		}
+
+		var flat = [];
+		var selected = 0;
+
+		function normalize(str) {
+			return (str || "")
+				.toLowerCase()
+				.normalize("NFD")
+				.replace(/[\u0300-\u036f]/g, "");
+		}
+
+		function scrollToSection(id) {
+			var el = document.getElementById(id);
+			if (el) {
+				el.scrollIntoView({ behavior: reducedMotionQuery.matches ? "auto" : "smooth" });
+			}
+		}
+
+		function copyEmailWithToast() {
+			var email = PORTFOLIO_DATA.contact.email;
+			if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+				navigator.clipboard.writeText(email).then(
+					() => showToast(t("emailCopied")),
+					() => showToast(email),
+				);
+			} else {
+				showToast(email);
+			}
+		}
+
+		function buildItems() {
+			var items = [
+				{ group: t("cmdGroupGo"), label: t("cmdGoTop"), hint: "#inicio", run: () => scrollToSection("inicio") },
+				{ group: t("cmdGroupGo"), label: t("navProjects"), hint: "#projetos", run: () => scrollToSection("projetos") },
+				{ group: t("cmdGroupGo"), label: t("navStack"), hint: "#stack", run: () => scrollToSection("stack") },
+				{ group: t("cmdGroupGo"), label: t("navJourney"), hint: "#trajetoria", run: () => scrollToSection("trajetoria") },
+				{ group: t("cmdGroupGo"), label: t("navContact"), hint: "#contato", run: () => scrollToSection("contato") },
+			];
+
+			for (var i = 0; i < PROJECT_ORDER.length; i += 1) {
+				(function (id) {
+					var proj = PORTFOLIO_DATA.projects[id];
+					if (!proj) {
+						return;
+					}
+					items.push({
+						group: t("cmdGroupProjects"),
+						label: proj.title,
+						hint: t("cmdProjectHint"),
+						keywords: proj.stack + " " + proj.meta[state.lang],
+						run: () => {
+							if (openProjectApi) {
+								openProjectApi(id, openBtn);
+							}
+						},
+					});
+				})(PROJECT_ORDER[i]);
+			}
+
+			items.push(
+				{
+					group: t("cmdGroupActions"),
+					label: t("cmdCopyEmail"),
+					hint: PORTFOLIO_DATA.contact.email,
+					run: copyEmailWithToast,
+				},
+				{
+					group: t("cmdGroupActions"),
+					label: t("cmdSendEmail"),
+					hint: "mailto:",
+					run: () => {
+						window.location.href = "mailto:" + PORTFOLIO_DATA.contact.email;
+					},
+				},
+				{
+					group: t("cmdGroupActions"),
+					label: t("cmdOpenGithub"),
+					hint: "github.com/freitaseric",
+					run: () => {
+						window.open("https://github.com/freitaseric", "_blank", "noopener,noreferrer");
+					},
+				},
+				{
+					group: t("cmdGroupActions"),
+					label: t("cmdToggleTheme"),
+					hint: document.documentElement.getAttribute("data-theme") === "dark" ? "Light" : "Dark",
+					run: () => {
+						if (toggleThemeApi) {
+							toggleThemeApi();
+						}
+					},
+				},
+				{
+					group: t("cmdGroupActions"),
+					label: t("cmdSwitchLang"),
+					hint: state.lang === "pt-BR" ? "EN" : "PT",
+					run: () => {
+						applyLanguage(state.lang === "pt-BR" ? "en" : "pt-BR");
+					},
+				},
+				{
+					group: t("cmdGroupActions"),
+					label: t("cmdPrint"),
+					hint: "PDF",
+					run: () => {
+						window.setTimeout(() => window.print(), 120);
+					},
+				},
+			);
+
+			return items;
+		}
+
+		function highlight(idx) {
+			if (!flat.length) {
+				return;
+			}
+			selected = (idx + flat.length) % flat.length;
+			var opts = list.querySelectorAll(".cmd-option");
+			for (var i = 0; i < opts.length; i += 1) {
+				var on = i === selected;
+				opts[i].setAttribute("aria-selected", on ? "true" : "false");
+				if (on) {
+					input.setAttribute("aria-activedescendant", opts[i].id);
+					opts[i].scrollIntoView({ block: "nearest" });
+				}
+			}
+		}
+
+		function renderList(query) {
+			var q = normalize(query).trim();
+			var all = buildItems();
+			flat = q
+				? all.filter((it) =>
+						normalize(it.label + " " + it.hint + " " + (it.keywords || "")).indexOf(q) !== -1,
+					)
+				: all;
+
+			list.innerHTML = "";
+			selected = 0;
+
+			if (!flat.length) {
+				empty.hidden = false;
+				input.removeAttribute("aria-activedescendant");
+				return;
+			}
+			empty.hidden = true;
+
+			var lastGroup = "";
+			for (var i = 0; i < flat.length; i += 1) {
+				var it = flat[i];
+				if (it.group !== lastGroup) {
+					lastGroup = it.group;
+					var heading = document.createElement("li");
+					heading.className = "cmd-group";
+					heading.setAttribute("role", "presentation");
+					heading.textContent = it.group;
+					list.appendChild(heading);
+				}
+
+				var li = document.createElement("li");
+				li.className = "cmd-option";
+				li.id = "cmd-opt-" + i;
+				li.setAttribute("role", "option");
+				li.setAttribute("aria-selected", i === 0 ? "true" : "false");
+				li.setAttribute("data-cmd-index", String(i));
+
+				var lbl = document.createElement("span");
+				lbl.textContent = it.label;
+				var hint = document.createElement("span");
+				hint.className = "cmd-option-hint";
+				hint.textContent = it.hint;
+
+				li.appendChild(lbl);
+				li.appendChild(hint);
+				list.appendChild(li);
+			}
+			input.setAttribute("aria-activedescendant", "cmd-opt-0");
+		}
+
+		function openPalette() {
+			var projectDialog = document.getElementById("project-dialog");
+			if (projectDialog && projectDialog.open) {
+				projectDialog.close();
+			}
+			input.value = "";
+			renderList("");
+			if (typeof dialog.showModal === "function") {
+				dialog.showModal();
+			} else {
+				dialog.setAttribute("open", "");
+			}
+			input.focus();
+		}
+
+		function closePalette() {
+			if (typeof dialog.close === "function" && dialog.open) {
+				dialog.close();
+			} else {
+				dialog.removeAttribute("open");
+			}
+		}
+
+		function runSelected() {
+			var item = flat[selected];
+			if (!item) {
+				return;
+			}
+			closePalette();
+			item.run();
+		}
+
+		if (openBtn) {
+			openBtn.addEventListener("click", openPalette);
+		}
+
+		input.addEventListener("input", () => {
+			renderList(input.value);
+		});
+
+		input.addEventListener("keydown", (event) => {
+			if (event.key === "ArrowDown") {
+				event.preventDefault();
+				highlight(selected + 1);
+			} else if (event.key === "ArrowUp") {
+				event.preventDefault();
+				highlight(selected - 1);
+			} else if (event.key === "Enter") {
+				event.preventDefault();
+				runSelected();
+			}
+		});
+
+		list.addEventListener("click", (event) => {
+			var opt = event.target.closest(".cmd-option");
+			if (!opt) {
+				return;
+			}
+			selected = Number(opt.getAttribute("data-cmd-index"));
+			runSelected();
+		});
+
+		list.addEventListener("pointermove", (event) => {
+			var opt = event.target.closest(".cmd-option");
+			if (!opt) {
+				return;
+			}
+			var idx = Number(opt.getAttribute("data-cmd-index"));
+			if (idx !== selected) {
+				highlight(idx);
+			}
+		});
+
+		dialog.addEventListener("click", (event) => {
+			if (event.target === dialog) {
+				closePalette();
+			}
+		});
+
+		document.addEventListener("keydown", (event) => {
+			if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+				event.preventDefault();
+				if (dialog.open) {
+					closePalette();
+				} else {
+					openPalette();
+				}
+			}
+		});
+	}
+
 	function init() {
 		initLanguageSwitcher();
 		initHeaderAndMenu();
+		initThemeToggle();
+		initScrollSpy();
+		initCommandPalette();
 		initHeroStage();
 		initTrilhaBoard();
 		initClaudeSimulator();
