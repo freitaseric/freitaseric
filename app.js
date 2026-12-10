@@ -313,6 +313,9 @@
 				heroCta: "Explorar projetos",
 				heroStageAria: "Demonstração multiplataforma",
 				platformSwitcherAria: "Selecionar plataforma",
+				archRailAria: "Etapas da arquitetura",
+				projectsDeckAria: "Navegar entre projetos",
+				mobileDockAria: "Navegação rápida",
 				stageCaptionHint: "Passe o cursor ou clique para conectar cada stack",
 				trackCaptionTs: "Ecossistema TypeScript · Fullstack ponta a ponta",
 				trackCaptionElixir:
@@ -465,6 +468,9 @@
 				heroCta: "Explore projects",
 				heroStageAria: "Cross-platform showcase",
 				platformSwitcherAria: "Select platform",
+				archRailAria: "Architecture stages",
+				projectsDeckAria: "Browse projects",
+				mobileDockAria: "Quick navigation",
 				stageCaptionHint:
 					"Hover or click any layer to trace the connected stack",
 				trackCaptionTs: "TypeScript ecosystem · End-to-end fullstack",
@@ -604,7 +610,11 @@
 
 	var PROJECT_ORDER = ["trilha", "claude", "discordkit", "astris", "aresta"];
 	var openProjectApi = null;
+	var stepProjectApi = null;
+	var openPaletteApi = null;
 	var toggleThemeApi = null;
+	var syncMobileArchRailApi = null;
+	var positionMobileDockPillApi = null;
 	var THEME_KEY = "eric_portfolio_theme";
 	var toastTimer = null;
 
@@ -1690,8 +1700,16 @@
 		renderProjectDialogContent();
 		updateThemeButton();
 		updateCmdCopy();
+		if (syncMobileArchRailApi) {
+			syncMobileArchRailApi();
+		}
 
-		window.requestAnimationFrame(positionAllThumbs);
+		window.requestAnimationFrame(() => {
+			positionAllThumbs();
+			if (positionMobileDockPillApi) {
+				positionMobileDockPillApi();
+			}
+		});
 	}
 
 	function initLanguageSwitcher() {
@@ -1800,6 +1818,9 @@
 
 			syncActiveArchTrack();
 			positionSegmentedThumb(switcher);
+			if (syncMobileArchRailApi) {
+				syncMobileArchRailApi(true);
+			}
 		}
 
 		for (var i = 0; i < buttons.length; i += 1) {
@@ -1814,12 +1835,18 @@
 
 		var tiles = viewport.querySelectorAll(".arch-tile");
 		for (var k = 0; k < tiles.length; k += 1) {
-			tiles[k].addEventListener("pointerenter", function () {
+			tiles[k].addEventListener("pointerenter", function (event) {
+				if (event.pointerType === "touch") {
+					return;
+				}
 				state.previewTrack = this.getAttribute("data-track");
 				syncActiveArchTrack();
 			});
 
-			tiles[k].addEventListener("pointerleave", () => {
+			tiles[k].addEventListener("pointerleave", (event) => {
+				if (event.pointerType === "touch") {
+					return;
+				}
 				state.previewTrack = null;
 				syncActiveArchTrack();
 			});
@@ -2058,6 +2085,7 @@
 		}
 
 		openProjectApi = openProject;
+		stepProjectApi = stepProject;
 
 		function closeProject() {
 			if (typeof dialog.close === "function" && dialog.open) {
@@ -2256,6 +2284,9 @@
 				surface.addEventListener(
 					"pointermove",
 					(event) => {
+						if (event.pointerType === "touch") {
+							return;
+						}
 						var rect = surface.getBoundingClientRect();
 						if (!rect.width || !rect.height) {
 							return;
@@ -2296,6 +2327,9 @@
 		document.addEventListener(
 			"pointermove",
 			(event) => {
+				if (event.pointerType === "touch") {
+					return;
+				}
 				var btn =
 					event.target && typeof event.target.closest === "function"
 						? event.target.closest(".btn-primary")
@@ -2337,6 +2371,7 @@
 		var width = 0;
 		var height = 0;
 		var rafId = null;
+		var isInView = true;
 		var time = 0;
 		var pointerX = 0.72;
 		var pointerY = 0.28;
@@ -2453,7 +2488,7 @@
 		}
 
 		function tick() {
-			if (reducedMotionQuery.matches || document.hidden) {
+			if (reducedMotionQuery.matches || document.hidden || !isInView) {
 				rafId = null;
 				return;
 			}
@@ -2465,7 +2500,12 @@
 		}
 
 		function startLoop() {
-			if (!reducedMotionQuery.matches && !document.hidden && rafId === null) {
+			if (
+				!reducedMotionQuery.matches &&
+				!document.hidden &&
+				isInView &&
+				rafId === null
+			) {
 				rafId = window.requestAnimationFrame(tick);
 			}
 		}
@@ -2481,6 +2521,39 @@
 			},
 			{ passive: true },
 		);
+
+		window.addEventListener(
+			"pointerdown",
+			(event) => {
+				if (
+					event.pointerType !== "touch" ||
+					!width ||
+					!height ||
+					reducedMotionQuery.matches
+				) {
+					return;
+				}
+				targetX = event.clientX / window.innerWidth;
+				targetY = event.clientY / window.innerHeight;
+			},
+			{ passive: true },
+		);
+
+		if ("IntersectionObserver" in window) {
+			var heroSection = document.getElementById("inicio") || canvas;
+			var visObserver = new IntersectionObserver(
+				(entries) => {
+					for (var e = 0; e < entries.length; e += 1) {
+						isInView = entries[e].isIntersecting;
+						if (isInView) {
+							startLoop();
+						}
+					}
+				},
+				{ threshold: 0.02 },
+			);
+			visObserver.observe(heroSection);
+		}
 
 		document.addEventListener("visibilitychange", () => {
 			if (!document.hidden) {
@@ -2592,10 +2665,12 @@
 	}
 
 	function initScrollSpy() {
-		var sections = ["projetos", "stack", "trajetoria", "contato"]
+		var sections = ["inicio", "projetos", "stack", "trajetoria", "contato"]
 			.map((id) => document.getElementById(id))
 			.filter(Boolean);
-		var links = document.querySelectorAll(".nav-link, .mobile-nav-link");
+		var links = document.querySelectorAll(
+			".nav-link, .mobile-nav-link, .mobile-dock-item",
+		);
 		if (!sections.length || !links.length) {
 			return;
 		}
@@ -2615,13 +2690,16 @@
 					links[i].removeAttribute("aria-current");
 				}
 			}
+			if (positionMobileDockPillApi) {
+				positionMobileDockPillApi();
+			}
 		}
 
 		var ticking = false;
 		function update() {
 			ticking = false;
 			var probe = window.scrollY + window.innerHeight * 0.35;
-			var active = "";
+			var active = "inicio";
 			if (
 				window.innerHeight + window.scrollY >=
 				document.documentElement.scrollHeight - 40
@@ -2888,6 +2966,8 @@
 			item.run();
 		}
 
+		openPaletteApi = openPalette;
+
 		if (openBtn) {
 			openBtn.addEventListener("click", openPalette);
 		}
@@ -2947,6 +3027,349 @@
 		});
 	}
 
+	function initMobileDock() {
+		var track = document.getElementById("mobile-dock-track");
+		var pill = document.getElementById("mobile-dock-pill");
+		var searchBtn = document.getElementById("mobile-dock-search");
+		if (!track || !pill) {
+			return;
+		}
+
+		function positionPill() {
+			var activeItem = track.querySelector(".mobile-dock-item.is-current");
+			if (!activeItem || !activeItem.offsetWidth) {
+				return;
+			}
+			pill.style.width = activeItem.offsetWidth + "px";
+			pill.style.transform = "translateX(" + activeItem.offsetLeft + "px)";
+		}
+
+		positionMobileDockPillApi = () => {
+			window.requestAnimationFrame(positionPill);
+			window.setTimeout(positionPill, 280);
+		};
+
+		var items = track.querySelectorAll(".mobile-dock-item");
+		for (var i = 0; i < items.length; i += 1) {
+			items[i].addEventListener("click", function () {
+				for (var j = 0; j < items.length; j += 1) {
+					items[j].classList.toggle("is-current", items[j] === this);
+				}
+				positionMobileDockPillApi();
+			});
+		}
+
+		if (searchBtn) {
+			searchBtn.addEventListener("click", () => {
+				if (openPaletteApi) {
+					openPaletteApi();
+				}
+			});
+		}
+
+		positionMobileDockPillApi();
+	}
+
+	function initMobileArchPipeline() {
+		var rail = document.getElementById("arch-mobile-rail");
+		var viewport = document.getElementById("stage-viewport");
+		if (!rail || !viewport) {
+			return;
+		}
+
+		var steps = rail.querySelectorAll(".arch-rail-step");
+		var wireRaf = null;
+
+		function setActiveStep(idx) {
+			for (var i = 0; i < steps.length; i += 1) {
+				var active = i === idx;
+				steps[i].classList.toggle("is-active", active);
+				if (active) {
+					steps[i].setAttribute("aria-current", "step");
+				} else {
+					steps[i].removeAttribute("aria-current");
+				}
+			}
+		}
+
+		function syncRailLabels(resetScroll) {
+			var panel = document.getElementById("stage-panel-" + state.surface);
+			if (!panel) {
+				return;
+			}
+			var grid = panel.querySelector(".arch-grid");
+			var laneHeads = panel.querySelectorAll(".arch-lane-head span");
+			for (var i = 0; i < steps.length; i += 1) {
+				var lbl = steps[i].querySelector(".arch-rail-label");
+				if (lbl && laneHeads[i]) {
+					lbl.textContent = laneHeads[i].textContent;
+				}
+			}
+			if (resetScroll && grid) {
+				grid.scrollLeft = 0;
+				setActiveStep(0);
+			}
+		}
+
+		syncMobileArchRailApi = syncRailLabels;
+
+		function bindGrid(grid) {
+			var lanes = grid.querySelectorAll(".arch-lane");
+			if (!lanes.length) {
+				return;
+			}
+
+			function detectClosestLane() {
+				var scrollLeft = grid.scrollLeft;
+				var closest = 0;
+				var bestDist = Infinity;
+				for (var i = 0; i < lanes.length; i += 1) {
+					var dist = Math.abs(lanes[i].offsetLeft - scrollLeft);
+					if (dist < bestDist) {
+						bestDist = dist;
+						closest = i;
+					}
+				}
+				setActiveStep(closest);
+			}
+
+			grid.addEventListener("scrollsnapchange", (event) => {
+				var snapped = event.snapTargetInline;
+				if (snapped) {
+					var idx = Array.prototype.indexOf.call(lanes, snapped);
+					if (idx !== -1) {
+						setActiveStep(idx);
+					}
+				}
+				drawArchWires();
+			});
+
+			grid.addEventListener(
+				"scroll",
+				() => {
+					if (!wireRaf) {
+						wireRaf = window.requestAnimationFrame(() => {
+							wireRaf = null;
+							detectClosestLane();
+							drawArchWires();
+						});
+					}
+				},
+				{ passive: true },
+			);
+		}
+
+		var grids = viewport.querySelectorAll(".arch-grid");
+		for (var g = 0; g < grids.length; g += 1) {
+			bindGrid(grids[g]);
+		}
+
+		for (var s = 0; s < steps.length; s += 1) {
+			steps[s].addEventListener("click", function () {
+				var idx = Number(this.getAttribute("data-lane-index"));
+				var panel = document.getElementById("stage-panel-" + state.surface);
+				if (!panel) {
+					return;
+				}
+				var lanes = panel.querySelectorAll(".arch-lane");
+				if (lanes[idx]) {
+					lanes[idx].scrollIntoView({
+						behavior: reducedMotionQuery.matches ? "auto" : "smooth",
+						inline: "start",
+						block: "nearest",
+					});
+					setActiveStep(idx);
+				}
+			});
+		}
+
+		syncRailLabels(false);
+	}
+
+	function initMobileProjectsDeck() {
+		var list = document.getElementById("projects-list");
+		var counter = document.getElementById("projects-deck-counter");
+		var dotsWrap = document.getElementById("projects-deck-dots");
+		if (!list || !counter || !dotsWrap) {
+			return;
+		}
+
+		var cards = list.querySelectorAll(".project-band");
+		var dots = dotsWrap.querySelectorAll(".deck-dot");
+		if (!cards.length) {
+			return;
+		}
+
+		function setActiveCard(idx) {
+			var clamped = Math.max(0, Math.min(cards.length - 1, idx));
+			counter.textContent = clamped + 1 + " / " + cards.length;
+			for (var i = 0; i < dots.length; i += 1) {
+				var active = i === clamped;
+				dots[i].classList.toggle("is-active", active);
+				dots[i].setAttribute("aria-selected", active ? "true" : "false");
+			}
+		}
+
+		// Modern Web Guidance: native scrollsnapchange with IntersectionObserver fallback
+		list.addEventListener("scrollsnapchange", (event) => {
+			var snapped = event.snapTargetInline;
+			if (snapped) {
+				var idx = Array.prototype.indexOf.call(cards, snapped);
+				if (idx !== -1) {
+					setActiveCard(idx);
+				}
+			}
+		});
+
+		if ("IntersectionObserver" in window) {
+			var deckObserver = new IntersectionObserver(
+				(entries) => {
+					for (var i = 0; i < entries.length; i += 1) {
+						if (entries[i].isIntersecting && entries[i].intersectionRatio >= 0.55) {
+							var idx = Array.prototype.indexOf.call(cards, entries[i].target);
+							if (idx !== -1) {
+								setActiveCard(idx);
+							}
+						}
+					}
+				},
+				{ root: list, threshold: 0.55 },
+			);
+			for (var c = 0; c < cards.length; c += 1) {
+				deckObserver.observe(cards[c]);
+			}
+		}
+
+		for (var d = 0; d < dots.length; d += 1) {
+			dots[d].addEventListener("click", function () {
+				var idx = Number(this.getAttribute("data-deck-index"));
+				if (cards[idx]) {
+					cards[idx].scrollIntoView({
+						behavior: reducedMotionQuery.matches ? "auto" : "smooth",
+						inline: "center",
+						block: "nearest",
+					});
+					setActiveCard(idx);
+				}
+			});
+		}
+	}
+
+	function initBottomSheetGestures() {
+		var mobileMq = window.matchMedia("(max-width: 767px)");
+
+		function attachSheetSwipe(dialogId, handleId, allowHorizontalStep) {
+			var dialog = document.getElementById(dialogId);
+			var handle = document.getElementById(handleId);
+			if (!dialog) {
+				return;
+			}
+
+			var startX = 0;
+			var startY = 0;
+			var deltaX = 0;
+			var deltaY = 0;
+			var mode = "";
+			var startTime = 0;
+
+			dialog.addEventListener(
+				"touchstart",
+				(event) => {
+					if (!mobileMq.matches || !dialog.open || event.touches.length !== 1) {
+						return;
+					}
+					var touch = event.touches[0];
+					startX = touch.clientX;
+					startY = touch.clientY;
+					deltaX = 0;
+					deltaY = 0;
+					startTime = Date.now();
+					var onHandle = Boolean(handle && handle.contains(event.target));
+					var onScrollableInner = Boolean(
+						event.target &&
+							typeof event.target.closest === "function" &&
+							event.target.closest(".dialog-terminal-code, .segmented"),
+					);
+					mode = onHandle ? "vertical" : onScrollableInner ? "ignore" : "";
+				},
+				{ passive: true },
+			);
+
+			dialog.addEventListener(
+				"touchmove",
+				(event) => {
+					if (
+						!mobileMq.matches ||
+						!dialog.open ||
+						event.touches.length !== 1 ||
+						mode === "ignore"
+					) {
+						return;
+					}
+					var touch = event.touches[0];
+					deltaX = touch.clientX - startX;
+					deltaY = touch.clientY - startY;
+
+					if (!mode) {
+						if (
+							deltaY > 12 &&
+							Math.abs(deltaY) > Math.abs(deltaX) * 1.3 &&
+							dialog.scrollTop <= 0
+						) {
+							mode = "vertical";
+						} else if (
+							allowHorizontalStep &&
+							Math.abs(deltaX) > 16 &&
+							Math.abs(deltaX) > Math.abs(deltaY) * 1.4
+						) {
+							mode = "horizontal";
+						}
+					}
+
+					if (mode === "vertical" && deltaY > 0) {
+						dialog.classList.add("is-dragging");
+						dialog.style.transform = "translateY(" + deltaY.toFixed(1) + "px)";
+					}
+				},
+				{ passive: true },
+			);
+
+			function finishDrag() {
+				if (mode === "vertical") {
+					dialog.classList.remove("is-dragging");
+					var elapsed = Math.max(1, Date.now() - startTime);
+					var velocity = deltaY / elapsed;
+					if (deltaY > 96 || (deltaY > 40 && velocity > 0.45)) {
+						dialog.style.transform = "";
+						if (typeof dialog.close === "function" && dialog.open) {
+							dialog.close();
+						} else {
+							dialog.removeAttribute("open");
+						}
+					} else {
+						dialog.style.transform = "";
+					}
+				} else if (
+					mode === "horizontal" &&
+					allowHorizontalStep &&
+					Math.abs(deltaX) > 58 &&
+					stepProjectApi
+				) {
+					stepProjectApi(deltaX < 0 ? 1 : -1);
+				}
+				mode = "";
+				deltaX = 0;
+				deltaY = 0;
+			}
+
+			dialog.addEventListener("touchend", finishDrag, { passive: true });
+			dialog.addEventListener("touchcancel", finishDrag, { passive: true });
+		}
+
+		attachSheetSwipe("project-dialog", "dialog-sheet-handle", true);
+		attachSheetSwipe("cmd-palette", "cmd-sheet-handle", false);
+	}
+
 	function init() {
 		initLanguageSwitcher();
 		initHeaderAndMenu();
@@ -2963,15 +3386,27 @@
 		initScrollReveal();
 		initInteractiveMotion();
 		initHeroCanvas();
+		initMobileDock();
+		initMobileArchPipeline();
+		initMobileProjectsDeck();
+		initBottomSheetGestures();
 
 		applyLanguage(getSavedLanguage());
 
 		window.addEventListener("resize", () => {
 			positionAllThumbs();
 			drawArchWires();
+			if (positionMobileDockPillApi) {
+				positionMobileDockPillApi();
+			}
 		});
 		if (document.fonts && document.fonts.ready) {
-			document.fonts.ready.then(positionAllThumbs);
+			document.fonts.ready.then(() => {
+				positionAllThumbs();
+				if (positionMobileDockPillApi) {
+					positionMobileDockPillApi();
+				}
+			});
 		}
 	}
 

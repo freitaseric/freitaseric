@@ -2,7 +2,10 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
     <title>Eric Freitas Sampaio · Desenvolvedor Full Stack</title>
     <meta
       name="description"
@@ -69,8 +72,8 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="./styles.css?v=13" />
-    <script defer src="./app.js?v=13"></script>
+    <link rel="stylesheet" href="./styles.css?v=14" />
+    <script defer src="./app.js?v=14"></script>
   </head>
   <body>
     <a class="skip-link" href="#conteudo" data-i18n="skipToContent"
@@ -919,17 +922,90 @@
                 </div>
               </div>
             </div>
+
+            <div
+              class="arch-mobile-rail"
+              id="arch-mobile-rail"
+              aria-label="Etapas da arquitetura"
+              data-i18n-aria="archRailAria"
+            >
+              <button
+                type="button"
+                class="arch-rail-step is-active"
+                data-lane-index="0"
+                aria-current="step"
+              >
+                <span class="arch-rail-dot" aria-hidden="true"></span>
+                <span class="arch-rail-label" data-lane-label="0">Frontend</span>
+              </button>
+              <span class="arch-rail-line" aria-hidden="true"></span>
+              <button
+                type="button"
+                class="arch-rail-step"
+                data-lane-index="1"
+              >
+                <span class="arch-rail-dot" aria-hidden="true"></span>
+                <span class="arch-rail-label" data-lane-label="1">Servidor</span>
+              </button>
+              <span class="arch-rail-line" aria-hidden="true"></span>
+              <button
+                type="button"
+                class="arch-rail-step"
+                data-lane-index="2"
+              >
+                <span class="arch-rail-dot" aria-hidden="true"></span>
+                <span class="arch-rail-label" data-lane-label="2">Dados</span>
+              </button>
+            </div>
           </div>
         </div>
       </section>
 
       <section id="projetos" class="section-dark">
         <div class="container">
-          <h2 class="section-title reveal" data-i18n="projectsHeading">
-            Projetos selecionados
-          </h2>
+          <div class="projects-head-row reveal">
+            <h2 class="section-title" data-i18n="projectsHeading">
+              Projetos selecionados
+            </h2>
+            <div
+              class="mobile-deck-controls"
+              id="projects-deck-controls"
+              aria-label="Navegar entre projetos"
+              data-i18n-aria="projectsDeckAria"
+            >
+              <span class="deck-counter tabular" id="projects-deck-counter"
+                >1 / 3</span
+              >
+              <div class="deck-dots" id="projects-deck-dots" role="tablist">
+                <button
+                  type="button"
+                  class="deck-dot is-active"
+                  role="tab"
+                  aria-selected="true"
+                  aria-label="Trilha"
+                  data-deck-index="0"
+                ></button>
+                <button
+                  type="button"
+                  class="deck-dot"
+                  role="tab"
+                  aria-selected="false"
+                  aria-label="ClaudeUsageTracker"
+                  data-deck-index="1"
+                ></button>
+                <button
+                  type="button"
+                  class="deck-dot"
+                  role="tab"
+                  aria-selected="false"
+                  aria-label="DiscordKit"
+                  data-deck-index="2"
+                ></button>
+              </div>
+            </div>
+          </div>
 
-          <div class="projects-list">
+          <div class="projects-list" id="projects-list">
             <article class="project-band reveal" id="projeto-trilha">
               <div class="project-info">
                 <h3 class="project-title">Trilha</h3>
@@ -1249,8 +1325,12 @@
                     id="dk-install-btn"
                     data-copy="go get github.com/freitaseric/discordkit"
                   >
-                    <span class="dk-install-cmd">go get github.com/freitaseric/discordkit</span>
-                    <span class="dk-install-action" data-i18n="dialogCopyCmd">Copiar</span>
+                    <span class="dk-install-cmd"
+                      >go get github.com/freitaseric/discordkit</span
+                    >
+                    <span class="dk-install-action" data-i18n="dialogCopyCmd"
+                      >Copiar</span
+                    >
                   </button>
                 </div>
               </div>
@@ -1471,6 +1551,9 @@
       aria-labelledby="dialog-title"
     >
       <div class="dialog-panel" id="dialog-panel">
+        <div class="sheet-handle-bar" id="dialog-sheet-handle" aria-hidden="true">
+          <span class="sheet-handle-pill"></span>
+        </div>
         <div class="dialog-hero">
           <svg
             class="dialog-hero-orb"
@@ -1657,6 +1740,9 @@
       aria-label="Busca rápida"
     >
       <div class="cmd-box">
+        <div class="sheet-handle-bar" id="cmd-sheet-handle" aria-hidden="true">
+          <span class="sheet-handle-pill"></span>
+        </div>
         <div class="cmd-input-row">
           <svg
             class="cmd-input-icon"
@@ -1698,6 +1784,148 @@
         </div>
       </div>
     </dialog>
+
+    <nav
+      class="mobile-dock"
+      id="mobile-dock"
+      aria-label="Navegação rápida"
+      data-i18n-aria="mobileDockAria"
+    >
+      <div class="mobile-dock-track" id="mobile-dock-track">
+        <span class="mobile-dock-pill" id="mobile-dock-pill" aria-hidden="true"></span>
+        <a
+          class="mobile-dock-item is-current"
+          href="#inicio"
+          data-dock-section="inicio"
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 10.5L12 3l9 7.5" />
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+          </svg>
+          <span data-i18n="cmdGoTop">Início</span>
+        </a>
+        <a
+          class="mobile-dock-item"
+          href="#projetos"
+          data-dock-section="projetos"
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="3" y="3" width="8" height="8" rx="2" />
+            <rect x="13" y="3" width="8" height="8" rx="2" />
+            <rect x="3" y="13" width="8" height="8" rx="2" />
+            <rect x="13" y="13" width="8" height="8" rx="2" />
+          </svg>
+          <span data-i18n="navProjects">Projetos</span>
+        </a>
+        <a
+          class="mobile-dock-item"
+          href="#stack"
+          data-dock-section="stack"
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <polygon points="12 2 2 7 12 12 22 7 12 2" />
+            <polyline points="2 12 12 17 22 12" />
+            <polyline points="2 17 12 22 22 17" />
+          </svg>
+          <span data-i18n="navStack">Stack</span>
+        </a>
+        <a
+          class="mobile-dock-item"
+          href="#trajetoria"
+          data-dock-section="trajetoria"
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="9" />
+            <polyline points="12 7 12 12 15.5 14" />
+          </svg>
+          <span data-i18n="navJourney">Trajetória</span>
+        </a>
+        <a
+          class="mobile-dock-item"
+          href="#contato"
+          data-dock-section="contato"
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" />
+            <polyline points="22 8 12 13 2 8" />
+          </svg>
+          <span data-i18n="navContact">Contato</span>
+        </a>
+      </div>
+      <button
+        type="button"
+        class="mobile-dock-search"
+        id="mobile-dock-search"
+        aria-haspopup="dialog"
+        aria-label="Abrir busca rápida"
+        data-i18n-aria="cmdOpenLabel"
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="7" />
+          <line x1="20" y1="20" x2="16.5" y2="16.5" />
+        </svg>
+      </button>
+    </nav>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </body>
