@@ -633,6 +633,17 @@
 	var PROJECT_DETAILS = {
 		trilha: {
 			accent: "#FF4D2A",
+			image: {
+				src: "./assets/projects/trilha.jpg",
+				alt: {
+					"pt-BR": "Prévia visual do Trilha, gestor autohospedado com trilha de auditoria e eventos do GitHub",
+					en: "Visual preview of Trilha, a self-hosted software tracker with GitHub audit trail",
+				},
+				caption: {
+					"pt-BR": "Trilha de auditoria em tempo real com Phoenix LiveView e PostgreSQL 18.",
+					en: "Real-time audit trail powered by Phoenix LiveView and PostgreSQL 18.",
+				},
+			},
 			flow: [
 				["GitHub", "Issues · PRs · Releases"],
 				["Ecto", "Projects · Github · Activities"],
@@ -660,6 +671,17 @@
 		},
 		claude: {
 			accent: "#FF4D2A",
+			image: {
+				src: "./assets/projects/claude.jpg",
+				alt: {
+					"pt-BR": "Prévia visual do ClaudeUsageTracker na barra de menus do macOS com anel de uso e gráfico de 24h",
+					en: "Visual preview of ClaudeUsageTracker macOS menu bar popover with usage ring and 24h chart",
+				},
+				caption: {
+					"pt-BR": "Popover nativo em SwiftUI na barra de menus com histórico de 24h e alertas.",
+					en: "Native SwiftUI menu bar popover with 24-hour history and threshold alerts.",
+				},
+			},
 			flow: [
 				["claude.ai", "WKWebView · Keychain"],
 				["SwiftData", "24h · Regressão linear"],
@@ -678,7 +700,7 @@
 			cmd: {
 				label: { "pt-BR": "Homebrew Cask (macOS)", en: "Homebrew Cask (macOS)" },
 				lines: [
-					"brew tap freitaseric/claude-usage-tracker https://github.com/freitaseric/ClaudeUsageTracker",
+					"brew tap freitaseric/claudeusagetracker https://github.com/freitaseric/ClaudeUsageTracker",
 					"brew install --cask claude-usage-tracker",
 				],
 				note: {
@@ -690,6 +712,17 @@
 		},
 		discordkit: {
 			accent: "#38BDF8",
+			image: {
+				src: "./assets/projects/discordkit.jpg",
+				alt: {
+					"pt-BR": "Visualização da arquitetura do DiscordKit com roteamento de interações e Components V2 em Go",
+					en: "Architecture visual of DiscordKit showing Go interaction routing and Components V2",
+				},
+				caption: {
+					"pt-BR": "Router unificado, middlewares tipados e Components V2 sobre discordgo.",
+					en: "Unified router, typed middleware, and Components V2 built on discordgo.",
+				},
+			},
 			flow: [
 				["Interaction", "Slash · Componente · Modal"],
 				["Router", "Middleware · custom_id"],
@@ -713,6 +746,17 @@
 		},
 		astris: {
 			accent: "#4C7BFF",
+			image: {
+				src: "./assets/projects/astris.jpg",
+				alt: {
+					"pt-BR": "Visualização do Astris, framework web fullstack em TypeScript sobre Bun com compilação em binário único",
+					en: "Visual of Astris, a fullstack TypeScript web framework on Bun with single-binary compilation",
+				},
+				caption: {
+					"pt-BR": "Roteamento por arquivos, SSR com hidratação SPA e binário único via Bun.",
+					en: "File-based routing, SSR with SPA hydration, and single-binary builds via Bun.",
+				},
+			},
 			flow: [
 				["Rotas", "page.tsx · route.ts"],
 				["@astrisjs/core", "Roteamento tipado"],
@@ -737,6 +781,17 @@
 		},
 		aresta: {
 			accent: "#FF4D2A",
+			image: {
+				src: "./assets/projects/aresta.jpg",
+				alt: {
+					"pt-BR": "Visualização do Aresta, plataforma autohospedada em Go para agentes locais com Ollama",
+					en: "Visual of Aresta, a self-hosted Go platform for local AI agents with Ollama",
+				},
+				caption: {
+					"pt-BR": "Orquestração local de agentes em Go, PostgreSQL 18 e Ollama (projeto arquivado).",
+					en: "Local agent orchestration in Go, PostgreSQL 18, and Ollama (archived project).",
+				},
+			},
 			flow: [
 				["templ + HTMX", "UI no servidor"],
 				["Servidor Go", "HTTP API"],
@@ -1395,6 +1450,9 @@
 		var panelEl = document.getElementById("dialog-panel");
 		var titleEl = document.getElementById("dialog-title");
 		var metaEl = document.getElementById("dialog-meta");
+		var mediaEl = document.getElementById("dialog-media");
+		var mediaImgEl = document.getElementById("dialog-media-img");
+		var mediaCaptionEl = document.getElementById("dialog-media-caption");
 		var descEl = document.getElementById("dialog-description");
 		var gridEl = document.getElementById("dialog-highlights-grid");
 		var stackEl = document.getElementById("dialog-stack");
@@ -1415,6 +1473,25 @@
 		metaEl.textContent = project.meta[state.lang];
 		descEl.textContent = project.description[state.lang];
 		stackEl.textContent = project.stack;
+
+		if (mediaEl && mediaImgEl && mediaCaptionEl) {
+			if (detail.image && detail.image.src) {
+				mediaImgEl.onerror = () => {
+					mediaEl.hidden = true;
+				};
+				mediaImgEl.src = detail.image.src;
+				mediaImgEl.alt = pickLang(detail.image.alt) || project.title;
+				var captionText = pickLang(detail.image.caption) || "";
+				mediaCaptionEl.textContent = captionText;
+				mediaCaptionEl.hidden = !captionText;
+				mediaEl.hidden = false;
+			} else {
+				mediaEl.hidden = true;
+				mediaImgEl.removeAttribute("src");
+				mediaImgEl.alt = "";
+				mediaCaptionEl.textContent = "";
+			}
+		}
 
 		gridEl.innerHTML = "";
 		var list = project.highlights[state.lang];

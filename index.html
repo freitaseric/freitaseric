@@ -72,7 +72,7 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="./styles.css?v=16" />
+    <link rel="stylesheet" href="./styles.css?v=17" />
     <script
       defer
       src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"
@@ -80,7 +80,7 @@
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     ></script>
-    <script defer src="./app.js?v=16"></script>
+    <script defer src="./app.js?v=17"></script>
   </head>
   <body>
     <a class="skip-link" href="#conteudo" data-i18n="skipToContent"
@@ -1667,6 +1667,24 @@
             role="tabpanel"
             aria-labelledby="dialog-btn-overview"
           >
+            <figure class="dialog-media" id="dialog-media" hidden>
+              <div class="dialog-media-frame">
+                <img
+                  class="dialog-media-img"
+                  id="dialog-media-img"
+                  src=""
+                  alt=""
+                  width="1280"
+                  height="720"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption
+                class="dialog-media-caption"
+                id="dialog-media-caption"
+              ></figcaption>
+            </figure>
             <p class="dialog-description" id="dialog-description"></p>
             <div
               class="dialog-highlights-grid"

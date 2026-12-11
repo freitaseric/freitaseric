@@ -1965,6 +1965,44 @@ a {
   color: var(--ink-muted-on-dark);
 }
 
+.dialog-media {
+  margin: 0 0 22px;
+  animation: dialogViewIn 360ms var(--ease-expo) both;
+}
+
+.dialog-media[hidden] {
+  display: none;
+}
+
+.dialog-media-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--border-dark);
+  background-color: var(--surface-dark-elevated);
+  box-shadow: 0 18px 40px rgba(4, 8, 22, 0.36);
+}
+
+.dialog-media-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 420ms var(--ease-expo);
+}
+
+.dialog-media-frame:hover .dialog-media-img {
+  transform: scale(1.025);
+}
+
+.dialog-media-caption {
+  margin: 10px 2px 0;
+  font-size: var(--text-sm);
+  color: var(--ink-muted-on-dark);
+}
+
 .dialog-description {
   margin: 0;
   max-width: 62ch;
