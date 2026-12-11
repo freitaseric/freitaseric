@@ -143,34 +143,40 @@
 			claude: {
 				title: "ClaudeUsageTracker",
 				meta: {
-					"pt-BR": "Projeto pessoal · App nativo macOS (Menu Bar)",
-					en: "Personal project · Native macOS Menu Bar app",
+					"pt-BR": "Open source · v1.0.1 · MIT · App nativo macOS (Menu Bar)",
+					en: "Open source · v1.0.1 · MIT · Native macOS Menu Bar app",
 				},
 				description: {
 					"pt-BR":
-						"Aplicativo nativo na barra de menus do macOS para acompanhar a sessão de 5h e a cota semanal do Claude, com histórico de 24h em Swift Charts, projeção linear de limite, alertas em 80%/95% e atalho ⌃⌥⌘U.",
-					en: "Native macOS menu bar application to track your 5-hour Claude session and weekly quota in real time, with 24h Swift Charts history, linear limit projection, 80%/95% alerts, and ⌃⌥⌘U global hotkey.",
+						"Aplicativo nativo na barra de menus do macOS para acompanhar a sessão de 5h e a cota semanal do Claude, com histórico de 24h em Swift Charts, alertas em 80%/95%, distribuição via Homebrew Cask com CI/CD no GitHub Actions e site oficial com simulador interativo.",
+					en: "Native macOS menu bar application to track your 5-hour Claude session and weekly quota in real time, with 24h Swift Charts history, 80%/95% alerts, Homebrew Cask distribution with GitHub Actions CI/CD, and an official site featuring an interactive simulator.",
 				},
 				highlights: {
 					"pt-BR": [
-						"Agente discreto na barra de menus (LSUIElement, oculto do Dock) exibindo consumo da sessão de 5h e cota de 7 dias.",
-						"Gráfico das últimas 24h com Swift Charts, persistência de 7 dias em SwiftData e regressão linear estimando quando atinge 100%.",
-						"Notificações locais em 80%, 95% e no reset da sessão, atalho global ⌃⌥⌘U e opção Iniciar no login (SMAppService).",
-						"Zero dependências externas: login via WKWebView com cookies protegidos no Keychain, App Sandbox e testes unitários e de UI.",
+						"Agente nativo na barra de menus (LSUIElement) com sessão de 5h, cota de 7 dias, histórico 24h em Swift Charts, projeção linear em SwiftData, alertas em 80%/95% e atalho ⌃⌥⌘U.",
+						"Pipeline completo de CI/CD no GitHub Actions (ci.yml e release.yml): build Release, assinatura verificada, empacotamento .zip, SHA-256 e atualização automática do Cask por tag (v1.0.1).",
+						"Distribuição open source (MIT) com tap próprio no Homebrew Cask, instalador local (install.sh), autenticação no Keychain com App Sandbox e documentação de segurança e contribuição.",
+						"Site oficial zero-build no GitHub Pages com simulador interativo do popover macOS usando View Transitions, Scroll-Driven Animations, CSS Anchor Positioning e light-dark().",
 					],
 					en: [
-						"Menu bar agent (LSUIElement, hidden from the Dock) showing live 5-hour session and 7-day weekly usage with reset countdowns.",
-						"24-hour Swift Charts history backed by 7-day SwiftData storage and linear regression projection to 100%.",
-						"Local macOS notifications at 80%, 95%, and session reset, global hotkey ⌃⌥⌘U, and launch-at-login via SMAppService.",
-						"Zero third-party dependencies: WKWebView authentication stored in macOS Keychain, App Sandbox, plus unit and UI test suites.",
+						"Native menu bar agent (LSUIElement) tracking 5-hour session and 7-day quota, 24h Swift Charts history, SwiftData linear projection, 80%/95% local alerts, and ⌃⌥⌘U global hotkey.",
+						"Automated GitHub Actions CI/CD pipeline (ci.yml and release.yml): Release builds, verified code signing, .zip packaging, SHA-256 checksums, and automatic Cask updates per tag (v1.0.1).",
+						"Full open-source (MIT) distribution with an in-repo Homebrew Cask tap, one-command local installer (install.sh), Keychain auth in App Sandbox, plus SECURITY.md and CONTRIBUTING.md governance.",
+						"Zero-build official GitHub Pages site featuring a live macOS popover simulator built with View Transitions, Scroll-Driven Animations, CSS Anchor Positioning, and light-dark().",
 					],
 				},
-				stack: "Swift · SwiftUI · SwiftData · Swift Charts · macOS",
+				stack:
+					"Swift · SwiftUI · SwiftData · Swift Charts · Homebrew Cask · GitHub Actions · macOS",
 				links: [
 					{
 						labelKey: "dialogRepoLink",
 						url: "https://github.com/freitaseric/ClaudeUsageTracker",
 						primary: true,
+					},
+					{
+						labelKey: "dialogSiteLink",
+						url: "https://freitaseric.github.io/ClaudeUsageTracker/",
+						primary: false,
 					},
 				],
 			},
@@ -349,9 +355,9 @@
 				trilhaTask3: "Auditar histórico automático de status",
 				trilhaTask4: "Exportar relatório do período (JSON / CSV)",
 				trilhaHint: "Clique nos marcos acima para testar o acompanhamento.",
-				claudeMeta: "Projeto pessoal · App nativo macOS (Menu Bar)",
+				claudeMeta: "Open source · v1.0.1 · MIT · App nativo macOS (Menu Bar)",
 				claudeDesc:
-					"Aplicativo nativo na barra de menus do macOS para acompanhar a sessão de 5h e a cota semanal do Claude, com histórico de 24h em Swift Charts, projeção linear de limite, alertas em 80%/95% e atalho ⌃⌥⌘U.",
+					"Aplicativo nativo na barra de menus do macOS para acompanhar a sessão de 5h e a cota semanal do Claude, com histórico de 24h em Swift Charts, alertas em 80%/95%, distribuição via Homebrew Cask com CI/CD no GitHub Actions e site oficial com simulador interativo.",
 				claudePreviewAria: "Simulador do aplicativo ClaudeUsageTracker",
 				planSwitcherAria: "Plano Claude",
 				claudeRemaining: "Sessão atual (5h) · disponível",
@@ -405,6 +411,7 @@
 				dialogCloseLabel: "Fechar janela",
 				dialogRepoLink: "Abrir repositório",
 				dialogDocsLink: "Documentação",
+				dialogSiteLink: "Documentação e simulador",
 				dialogTabsAria: "Seções do projeto",
 				dialogTabOverview: "Visão geral",
 				dialogTabArch: "Arquitetura",
@@ -506,9 +513,9 @@
 				trilhaTask4: "Export period report (JSON / CSV)",
 				trilhaHint:
 					"Click the milestones above to test live progress tracking.",
-				claudeMeta: "Personal project · Native macOS Menu Bar app",
+				claudeMeta: "Open source · v1.0.1 · MIT · Native macOS Menu Bar app",
 				claudeDesc:
-					"Native macOS menu bar application to track your 5-hour Claude session and weekly quota in real time, with 24h Swift Charts history, linear limit projection, 80%/95% alerts, and ⌃⌥⌘U global hotkey.",
+					"Native macOS menu bar application to track your 5-hour Claude session and weekly quota in real time, with 24h Swift Charts history, 80%/95% alerts, Homebrew Cask distribution with GitHub Actions CI/CD, and an official site featuring an interactive simulator.",
 				claudePreviewAria: "ClaudeUsageTracker simulator",
 				planSwitcherAria: "Claude plan",
 				claudeRemaining: "Current 5h session · available",
@@ -561,6 +568,7 @@
 				dialogCloseLabel: "Close dialog",
 				dialogRepoLink: "Open repository",
 				dialogDocsLink: "Documentation",
+				dialogSiteLink: "Docs & simulator",
 				dialogTabsAria: "Project sections",
 				dialogTabOverview: "Overview",
 				dialogTabArch: "Architecture",
@@ -653,31 +661,30 @@
 		claude: {
 			accent: "#FF4D2A",
 			flow: [
-				["claude.ai", "WKWebView"],
-				["ClaudeAPIService", "URLSession · Keychain"],
-				["SwiftData", "7 dias de histórico"],
+				["claude.ai", "WKWebView · Keychain"],
+				["SwiftData", "24h · Regressão linear"],
 				["MenuBarExtra", "SwiftUI · Swift Charts"],
+				["GitHub Actions", "Release · Homebrew Cask"],
 			],
 			specs: [
 				["specLang", "Swift"],
-				["specSecurity", "App Sandbox + Hardened Runtime"],
-				[
-					"specTests",
-					{ "pt-BR": "13 arquivos unitários + UI", en: "13 unit files + UI" },
-				],
-				["specInstall", "install.sh"],
+				["specLicense", "MIT"],
+				["specRelease", "v1.0.1"],
+				["specDeploy", "freitaseric.github.io/ClaudeUsageTracker"],
+				["specInstall", "Homebrew Cask · install.sh"],
+				["specCi", "GitHub Actions (CI + Release)"],
+				["specSecurity", "App Sandbox · Keychain · SHA-256"],
 			],
 			cmd: {
-				label: { "pt-BR": "Build e instalação", en: "Build and install" },
+				label: { "pt-BR": "Homebrew Cask (macOS)", en: "Homebrew Cask (macOS)" },
 				lines: [
-					"git clone https://github.com/freitaseric/ClaudeUsageTracker",
-					"cd ClaudeUsageTracker",
-					"./install.sh",
+					"brew tap freitaseric/claude-usage-tracker https://github.com/freitaseric/ClaudeUsageTracker",
+					"brew install --cask claude-usage-tracker",
 				],
 				note: {
 					"pt-BR":
-						"Compila em Release, copia para /Applications, verifica a assinatura e abre o app.",
-					en: "Builds in Release, copies to /Applications, verifies the signature, and launches the app.",
+						"Instalação direta com validação SHA-256 pelo tap próprio, ou compilação local em Release via ./install.sh.",
+					en: "Direct install with SHA-256 verification via the in-repo tap, or local Release build via ./install.sh.",
 				},
 			},
 		},

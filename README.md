@@ -18,6 +18,7 @@ Estou desenvolvendo produtos de software com o objetivo de abrir uma empresa e d
 
 ## Em destaque
 
+- **[ClaudeUsageTracker](https://github.com/freitaseric/ClaudeUsageTracker)** ([documentação e simulador](https://freitaseric.github.io/ClaudeUsageTracker/)): app nativo na barra de menus do macOS para acompanhar a sessão de 5h e a cota semanal do Claude, distribuído via Homebrew Cask com CI/CD no GitHub Actions. Swift e SwiftUI.
 - **[MacIsland](https://github.com/freitaseric/MacIsland)**: ilha dinâmica para macOS com mídia, timer de foco e reuniões. Swift e SwiftUI.
 - **[discordkit](https://github.com/freitaseric/discordkit)**: camada de framework sobre o discordgo para criar bots de Discord em Go.
 - **[Aresta](https://github.com/freitaseric/aresta)** (arquivado): plataforma self-hosted para agentes de IA. Parei por não ter clareza sobre o problema que ela resolvia, e hoje valido o problema antes de construir.
